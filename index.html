@@ -298,15 +298,15 @@ function view(){
   :`<h3 id="lgh">Įveskite kodą</h3><p class="t2">Išsiuntėme SMS su 6 skaitmenų kodu.</p>
   <form id="f2" novalidate><label for="l_code">Kodas</label><input id="l_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><p class="err" id="er">Prototipe tinka bet kokie 6 skaitmenys.</p><button class="btn">Prisijungti</button></form><button class="alt" data-step="1">Pakeisti numerį</button>`}
  else{
-  lgb.innerHTML=`<h3 id="lgh">Komandos prisijungimas</h3><p class="t2">Valytojams, koordinatoriams ir administratoriui.</p>${tabs}
+  lgb.innerHTML=`<h3 id="lgh">Komandos prisijungimas</h3><p class="t2">Keyo valdymas: kalendorius, valymai, žinutės, išmokėjimai.</p>${tabs}
   <form id="f3" novalidate><label for="l_em">El. paštas</label><input id="l_em" type="email" autocomplete="username" placeholder="vardas@keyo.lt"><label for="l_pw">Slaptažodis</label><input id="l_pw" type="password" autocomplete="current-password" placeholder="••••••••"><p class="err" id="er"></p><button class="btn">Prisijungti</button></form>
-  <p class="note">Prototipe: el. paštas su „admin“ atidaro valdymo portalą, bet koks kitas atidaro valytojos vaizdą.</p>`}
+  <p class="note">Prototipe tinka bet koks el. paštas ir slaptažodis. Valytojos jungiasi per programėlę telefonu.</p>`}
  bind()}
 function bind(){
  const f1=$('#f1'),f2=$('#f2'),f3=$('#f3');
  f1&&f1.addEventListener('submit',e=>{e.preventDefault();const v=$('#l_tel').value.replace(/[\s-]/g,'');if(!/^\+?\d{8,12}$/.test(v)){$('#er').textContent='Patikrinkite telefono numerį.';return}step=2;view();$('#l_code').focus()});
  f2&&f2.addEventListener('submit',e=>{e.preventDefault();if(!/^\d{6}$/.test($('#l_code').value.trim())){$('#er').textContent='Įveskite 6 skaitmenis.';return}go('demo')});
- f3&&f3.addEventListener('submit',e=>{e.preventDefault();const m=$('#l_em').value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$('#er').textContent='Įveskite el. pašto adresą.';return}if(!$('#l_pw').value){$('#er').textContent='Įveskite slaptažodį.';return}go(/admin/i.test(m)?'admin':'cleaner')});
+ f3&&f3.addEventListener('submit',e=>{e.preventDefault();const m=$('#l_em').value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$('#er').textContent='Įveskite el. pašto adresą.';return}if(!$('#l_pw').value){$('#er').textContent='Įveskite slaptažodį.';return}go('admin')});
 }
 function open(r){role=r==='team'?'team':'own';step=1;view();dlg.showModal();const i=lgb.querySelector('input');if(i)setTimeout(()=>i.focus(),30)}
 function go(where){
