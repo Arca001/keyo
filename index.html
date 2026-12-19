@@ -313,7 +313,7 @@ function go(where){
  try{if(where==='demo')localStorage.setItem('raktas-state',JSON.stringify({mode:'demo',base:'demo',scr:''}));
   if(where==='new')localStorage.setItem('raktas-state',JSON.stringify({mode:'flow',scr:'reg',user:{},ob:null}));
   if(where==='cleaner')localStorage.setItem('raktas-state',JSON.stringify({mode:'cleaner',prevMode:'demo',base:'demo',scr:''}))}catch(e){}
- location.href=where==='admin'?'admin.html':'app.html'+(where==='cleaner'?'#grafikas':'#pradzia')}
+ const v='?v='+Date.now().toString(36);location.href=where==='admin'?'admin.html'+v:'app.html'+v+(where==='cleaner'?'#grafikas':'#pradzia')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-login],[data-close],[data-role],[data-go],[data-step]');if(!t)return;const d=t.dataset;
  if(d.login){if(d.login==='demo')go('demo');else if(d.login==='new')go('new');else open(d.login)}
  else if('close' in d)dlg.close();
