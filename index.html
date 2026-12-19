@@ -7,7 +7,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Keyo">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="apple-touch-icon.png">
+<script>if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)location.replace("app.html")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Keyo – trumpalaikės nuomos valdymas</title>
 <meta name="description" content="Keyo: perduodate raktus, o mes paruošiame skelbimus, priimame svečius, valome ir prižiūrime jūsų būstą. Programėlėje matote kiekvieną eurą.">
@@ -33,6 +35,7 @@ button{cursor:pointer}
 header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid transparent;transition:border-color .2s}
 header.sc{border-bottom-color:var(--line)}
 header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+header{padding-top:env(safe-area-inset-top,0px)}
 header nav{display:flex;gap:26px;margin-left:auto}
 header nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
 header nav a:hover{color:var(--ink)}
