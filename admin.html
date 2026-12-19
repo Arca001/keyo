@@ -576,16 +576,15 @@ function vPay(){
 
 
 /* ===================== FINANSAI ===================== */
-/* Pavyzdinis modelis: komisinis 15 % nuo platformos išmokos, valymo mokestis savininkui 40 €, valytojai 25 €, skalbimas 6 €, priemonės 4 €. */
-const FEE=.15,CLEAN_FEE=40,CLEAN_PAY=25,LAUNDRY=6,SUPPLY=4;
+/* Kol kas patys nevalome: mūsų pajamos tik komisinis 15 %. Valymas ir prekės apmokami iš savininko pajamų (perduodame valymo įmonei). */
+const FEE=.15,CLEAN_COST=35,SUPPLY=4;
 const FIXED=[['Hospitable (užsakymai ir žinutės)',75],['Serveris ir duomenų bazė',30],['Claude API (atsakymai svečiams)',15],['SMS ir el. laiškai',10],['Buhalterė',120],['Banko mokesčiai',10],['Kuras ir kelionės',60]];
 function fin(from,to,ids){ids=ids||LISTINGS.map(l=>l.id);let gross=0,nights=0,stays=0;const by={};LISTINGS.forEach(l=>by[l.id]={gross:0,nights:0,cleans:0,stays:0});const pf={Airbnb:0,Booking:0,Vrbo:0};
  RES.filter(r=>ids.includes(r.listing_id)).forEach(r=>{let n=0;for(let k=0;k<r.nights;k++){const d=addD(r.check_in,k);if(d>=from&&d<to)n++}if(!n)return;const g=r.payout*n/r.nights;gross+=g;nights+=n;by[r.listing_id].gross+=g;by[r.listing_id].nights+=n;pf[r.platform]+=g;if(r.check_in>=from&&r.check_in<to){stays++;by[r.listing_id].stays++}});
  let cleans=0;CLEANS.filter(c=>ids.includes(c.listing_id)&&c.date>=from&&c.date<to).forEach(c=>{cleans++;by[c.listing_id].cleans++});
- const comm=gross*FEE,cfee=cleans*CLEAN_FEE,rev=comm+cfee;
- const cpay=cleans*CLEAN_PAY,laundry=cleans*LAUNDRY,supply=cleans*SUPPLY,days=Math.round((to-from)/DAY),fixed=FIXED.reduce((s,x)=>s+x[1],0)*Math.min(1,days/30);
- const cost=cpay+laundry+supply+fixed;
- return{gross,nights,stays,cleans,comm,cfee,rev,cpay,laundry,supply,fixed,cost,profit:rev-cost,owner:gross-comm-cfee,by,pf,days}}
+ const comm=gross*FEE,rev=comm,ccost=cleans*CLEAN_COST,supply=cleans*SUPPLY;
+ const days=Math.round((to-from)/DAY),fixed=FIXED.reduce((s,x)=>s+x[1],0)*Math.min(1,days/30),cost=fixed;
+ return{gross,nights,stays,cleans,comm,rev,ccost,supply,fixed,cost,profit:rev-cost,owner:gross-comm-ccost-supply,by,pf,days}}
 let finP=0;
 function vFin(){
  const m0=new Date(T0.getFullYear(),T0.getMonth()+finP,1),m1=new Date(m0.getFullYear(),m0.getMonth()+1,1);
@@ -597,21 +596,21 @@ function vFin(){
  const line=(t,v,sub,neg,strong)=>`<div class="fl ${strong?'st':''}"><div><div>${t}</div>${sub?`<div class="t2">${sub}</div>`:''}</div><b class="${neg?'neg':''}">${neg?'−':''}${eur.format(Math.round(v))}</b></div>`;
  const owed=Object.values(BAL).reduce((s,x)=>s+x,0),pend=API.payoutRequests().filter(p=>!p.paidAt).reduce((s,p)=>s+p.amount,0);
  const paidM=API.payoutRequests().filter(p=>p.paidAt&&p.paidAt>=m0.getTime()&&p.paidAt<m1.getTime()).reduce((s,p)=>s+p.amount,0);
- const rows=LISTINGS.map(l=>{const b=f.by[l.id],c=b.gross*FEE,cl=b.cleans*(CLEAN_FEE-CLEAN_PAY-LAUNDRY-SUPPLY);return{l,b,c,cl,our:c+cl}}).sort((a,b)=>b.our-a.our);
+ const rows=LISTINGS.map(l=>{const b=f.by[l.id],c=b.gross*FEE,cl=b.cleans*(CLEAN_COST+SUPPLY);return{l,b,c,cl,own:b.gross-c-cl}}).sort((a,b)=>b.c-a.c);
  const tot=f.pf.Airbnb+f.pf.Booking+f.pf.Vrbo||1;
  return head('Finansai',`${MN}${future?' · prognozė pagal jau gautus užsakymus':cur?' · iki šiol ir jau užsakyta iki mėnesio galo':''}`,`<div>${chips}</div>`)+
- `<div class="kpis fk">${k(eur.format(Math.round(f.gross)),'Surinkta iš svečių (po platformų mokesčių)')}${k(eur.format(Math.round(f.rev)),'Mūsų pajamos','hot')}${k(eur.format(Math.round(f.cost)),'Mūsų išlaidos')}${k(eur.format(Math.round(f.profit)),'Pelnas prieš mokesčius','hot')}${k((f.rev?Math.round(f.profit/f.rev*100):0)+' %','Pelno marža')}${k(f.nights+' / '+f.cleans,'Naktys / valymai')}</div>
+ `<div class="kpis fk">${k(eur.format(Math.round(f.gross)),'Surinkta iš svečių (po platformų mokesčių)')}${k(eur.format(Math.round(f.rev)),'Mūsų pajamos (15 %)','hot')}${k(eur.format(Math.round(f.cost)),'Mūsų išlaidos')}${k(eur.format(Math.round(f.profit)),'Pelnas prieš mokesčius','hot')}${k((f.rev?Math.round(f.profit/f.rev*100):0)+' %','Pelno marža')}${k(f.nights+' / '+f.cleans,'Naktys / valymai')}</div>
  <div class="grid2">
-  <div class="card pad"><h2>Iš kur uždirbame</h2>
-   ${line('Komisinis 15 %',f.comm,`nuo ${eur.format(Math.round(f.gross))} · ${pct(f.comm)} % pajamų`)}
-   ${line('Valymo mokesčiai savininkams',f.cfee,`${f.cleans} valymai × ${CLEAN_FEE} € · ${pct(f.cfee)} % pajamų`)}
-   ${line('Pajamos iš viso',f.rev,'',false,true)}
-   <h2 style="margin-top:22px">Kur išleidžiame</h2>
-   ${line('Valytojoms',f.cpay,`${f.cleans} × ${CLEAN_PAY} €`,true)}
-   ${line('Skalbimas',f.laundry,`${f.cleans} × ${LAUNDRY} € (patalynė, rankšluosčiai)`,true)}
-   ${line('Priemonės ir prekės svečiams',f.supply,`${f.cleans} × ${SUPPLY} € (kava, muilas, popierius)`,true)}
+  <div class="card pad"><h2>Kaip pasiskirsto svečių pinigai</h2>
+   ${line('Surinkta iš svečių',f.gross,'po Airbnb, Booking ir Vrbo mokesčių')}
+   ${line('Valymas',f.ccost,`${f.cleans} valymai × ${CLEAN_COST} € · moka valymo įmonei, iš savininko dalies`,true)}
+   ${line('Prekės svečiams',f.supply,`${f.cleans} × ${SUPPLY} € (kava, muilas, popierius) · iš savininko dalies`,true)}
+   ${line('Mūsų komisinis 15 %',f.comm,'nuo surinktos sumos',true)}
+   ${line('Savininkams lieka',f.owner,'',false,true)}
+   <h2 style="margin-top:22px">Mūsų pajamos ir išlaidos</h2>
+   ${line('Komisinis 15 %',f.comm,`nuo ${eur.format(Math.round(f.gross))}`,false,true)}
    ${FIXED.map(([t,v])=>line(t,v*Math.min(1,f.days/30),'kas mėnesį',true)).join('')}
-   ${line('Išlaidos iš viso',f.cost,'',true,true)}
+   ${line('Mūsų išlaidos iš viso',f.cost,'',true,true)}
    <div class="fl tot"><div>Pelnas prieš mokesčius</div><b>${eur.format(Math.round(f.profit))}</b></div>
    <p class="t2" style="margin-top:10px">Pavyzdiniai skaičiai. Kai prijungsime banką ir Hospitable, čia bus tikros sumos ir tikros sąskaitos.</p></div>
   <div style="display:grid;gap:14px;align-content:start">
@@ -625,9 +624,9 @@ function vFin(){
     ${['Airbnb','Booking','Vrbo'].map(p=>`<div class="fl"><div style="display:flex;align-items:center;gap:10px">${pl(p)}${p}</div><b>${eur.format(Math.round(f.pf[p]))} <span class="t2" style="font-weight:500">${Math.round(f.pf[p]/tot*100)} %</span></b></div>`).join('')}</div>
   </div>
  </div>
- <div class="card pad" style="margin-top:14px"><h2>Pagal būstą</h2><table class="tbl"><thead><tr><th>Būstas</th><th>Savininkas</th><th>Naktys</th><th>Surinkta</th><th>Komisinis</th><th>Valymų pelnas</th><th>Mums iš viso</th></tr></thead><tbody>
- ${rows.map(({l,b,c,cl,our})=>`<tr><td><b>${l.name}</b><div class="t2">${l.city}</div></td><td>${OWN(l.owner).name}</td><td>${b.nights} <span class="t2">(${Math.round(b.nights/f.days*100)} %)</span></td><td>${eur.format(Math.round(b.gross))}</td><td>${eur.format(Math.round(c))}</td><td>${eur.format(Math.round(cl))} <span class="t2">· ${b.cleans} val.</span></td><td class="amt">${eur.format(Math.round(our))}</td></tr>`).join('')}
- </tbody></table><p class="t2" style="margin-top:10px">Valymų pelnas = ${CLEAN_FEE} € iš savininko − ${CLEAN_PAY} € valytojai − ${LAUNDRY} € skalbimas − ${SUPPLY} € priemonės = ${CLEAN_FEE-CLEAN_PAY-LAUNDRY-SUPPLY} € už valymą. Bendros mėnesio išlaidos (programos, buhalterė) čia neįskaičiuotos.</p></div>`}
+ <div class="card pad" style="margin-top:14px"><h2>Pagal būstą</h2><table class="tbl"><thead><tr><th>Būstas</th><th>Savininkas</th><th>Naktys</th><th>Surinkta</th><th>Valymas ir prekės</th><th>Savininkui</th><th>Mums 15 %</th></tr></thead><tbody>
+ ${rows.map(({l,b,c,cl,own})=>`<tr><td><b>${l.name}</b><div class="t2">${l.city}</div></td><td>${OWN(l.owner).name}</td><td>${b.nights} <span class="t2">(${Math.round(b.nights/f.days*100)} %)</span></td><td>${eur.format(Math.round(b.gross))}</td><td>${eur.format(Math.round(cl))} <span class="t2">· ${b.cleans} val.</span></td><td>${eur.format(Math.round(own))}</td><td class="amt">${eur.format(Math.round(c))}</td></tr>`).join('')}
+ </tbody></table><p class="t2" style="margin-top:10px">Valymas ir prekės mums nieko neuždirba: tai savininko išlaidos, kurias apmokame iš jo dalies. Mūsų pajamos yra tik 15 %.</p></div>`}
 
 /* ===================== SAVININKAI ===================== */
 function vOwn(){
