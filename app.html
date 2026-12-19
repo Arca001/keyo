@@ -469,6 +469,13 @@ header.top{padding-top:calc(16px + env(safe-area-inset-top,0px))!important;paddi
 .sheet.full .panel{padding-top:calc(4px + env(safe-area-inset-top,0px))!important}
 }
 @media(max-width:699px){html:root body::before{top:0!important;bottom:calc(-40px - env(safe-area-inset-bottom,0px))!important;height:auto}html:root .welcome{min-height:calc(100dvh - 119px)!important}}
+
+/* Kalendorius: storesnės linijos, valymas šluotele */
+.dc .bars{gap:3px!important;padding:0 5px 5px;margin-top:auto}
+.dc .bars i{height:5px!important;border-radius:3px!important}
+.dc .cl{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;top:2px!important;right:3px!important;font-size:9px;line-height:1;border-radius:0!important}
+.dc .cl::before{content:"🧹"}
+.legend span:last-child::before{content:"🧹"!important;background:none!important;width:auto!important;height:auto!important;border-radius:0!important;font-size:11px}
 </style>
 </head>
 <body>
@@ -516,9 +523,9 @@ const R=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^
 const pick=a=>a[Math.floor(R()*a.length)];
 
 const props=[
- {id:'s',name:'Senamiesčio studija',addr:'Vilnius, Pilies g.',rate:68,max:2,cl:30,c:'#4f74b3',info:'Studija · iki 2 svečių',area:'28 m²',floor:'3 iš 4',beds:'1 dvigulė lova',entry:'Raktų dėžutė prie durų',wifi:'Pilies_Studija'},
- {id:'u',name:'Užupio butas',addr:'Vilnius, Užupio g.',rate:92,max:4,cl:35,c:'#2f9e8f',info:'2 kambariai · iki 4 svečių',area:'52 m²',floor:'2 iš 3',beds:'1 dvigulė, 1 sofa-lova',entry:'Išmani spyna su kodu',wifi:'Uzupis_52'},
- {id:'p',name:'Palangos apartamentai',addr:'Palanga, Vanagupės g.',rate:105,max:5,cl:40,c:'#cc7a55',info:'2 kambariai · iki 5 svečių',area:'58 m²',floor:'1 iš 2',beds:'2 dvigulės, 1 viengulė',entry:'Raktų dėžutė prie durų',wifi:'Vanagupe_Apt'}];
+ {id:'s',name:'Senamiesčio studija',addr:'Vilnius, Pilies g.',rate:68,max:2,cl:30,c:'#e0a173',info:'Studija · iki 2 svečių',area:'28 m²',floor:'3 iš 4',beds:'1 dvigulė lova',entry:'Raktų dėžutė prie durų',wifi:'Pilies_Studija'},
+ {id:'u',name:'Užupio butas',addr:'Vilnius, Užupio g.',rate:92,max:4,cl:35,c:'#6cc39c',info:'2 kambariai · iki 4 svečių',area:'52 m²',floor:'2 iš 3',beds:'1 dvigulė, 1 sofa-lova',entry:'Išmani spyna su kodu',wifi:'Uzupis_52'},
+ {id:'p',name:'Palangos apartamentai',addr:'Palanga, Vanagupės g.',rate:105,max:5,cl:40,c:'#8ea9ec',info:'2 kambariai · iki 5 svečių',area:'58 m²',floor:'1 iš 2',beds:'2 dvigulės, 1 viengulė',entry:'Raktų dėžutė prie durų',wifi:'Vanagupe_Apt'}];
 const NAMES=['Laura K.','Tomas B.','Anna M.','Lukas P.','Sophie D.','Mantas R.','Julia W.','Darius S.','Emma L.','Jonas V.','Karolina G.','Marco T.','Ieva J.','Oliver H.'];
 const B=[];
 props.forEach(p=>{const sea=p.id==='p';let d=-82+Math.floor(R()*3);
@@ -570,7 +577,7 @@ function money(){
 
 const PLAB={Airbnb:'Ab',Booking:'Bk',Vrbo:'Vr'};
 const platIc=b=>`<div class="ic n" style="color:${PLC[b.plat]};font-size:13px" title="${b.plat}">${PLAB[b.plat]}</div>`;
-const PLC={Airbnb:'#e06a73',Booking:'#5b86d6',Vrbo:'#d9a441'};
+const PLC={Airbnb:'#ff385c',Booking:'#3d7bfd',Vrbo:'#f2b134'};
 const KEY='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M18 12v3.5M21 12v3"/></svg>';
 const DOC='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>';
 const BROOM='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 3l-4 9M6 13h8l2 8H4z"/></svg>';
