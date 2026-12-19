@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Keyo">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keyo – trumpalaikės nuomos valdymas</title>
+<meta name="description" content="Keyo: perduodate raktus, o mes paruošiame skelbimus, priimame svečius, valome ir prižiūrime jūsų būstą. Programėlėje matote kiekvieną eurą.">
+<meta name="claude:search" content="Keyo website prototype (Lithuanian): landing page for a short-term rental management service with how-it-works, services, app screenshots, pricing, earnings calculator, FAQ, and login for owners, team members and admin that opens the owner app and the admin portal.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f3efe9;--mute:#a59d93;--dim:#6f6861;--line:rgba(255,255,255,.1);--cream:#e8dac6;--dot:#c9a57a;
+--card:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.025));--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 50% at 100% 0%,rgba(138,111,85,.5),rgba(138,111,85,.15) 45%,transparent 78%),radial-gradient(40% 30% at 0% 70%,rgba(110,88,67,.3),transparent 80%),radial-gradient(60% 34% at 100% 104%,rgba(74,60,48,.4),transparent 78%)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.logo i{color:var(--dot);font-style:normal}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+header nav{display:flex;gap:26px;margin-left:auto}
+header nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--cream);color:#1a1512;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f1e6d6}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.btn.ghost:hover{background:rgba(255,255,255,.11)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:820px){header nav{display:none}header .wrap{justify-content:space-between}}
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cream);background:rgba(232,218,198,.1);padding:6px 12px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.03;letter-spacing:-.035em;margin:20px 0 18px;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cream)}
+.lead{font-size:19px;color:#cfc6bb;max-width:34ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--mute);font-size:14.5px}
+.trust b{color:var(--ink);font-weight:700}
+.phones{position:relative;height:560px}
+.ph{position:absolute;width:250px;border-radius:38px;overflow:hidden;box-shadow:0 0 0 8px #050505,0 0 0 9px #3d3d41,0 40px 80px rgba(0,0,0,.55)}
+.ph img{display:block;width:100%;height:auto}
+.ph.a{right:150px;top:30px;transform:rotate(-4deg)}
+.ph.b{right:0;top:0;z-index:2;transform:rotate(3deg)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.phones{height:470px;max-width:420px;margin:10px auto 0;width:100%}.ph{width:210px}.ph.a{right:auto;left:0}.ph.b{right:0}}
+/* sections */
+section{padding:84px 0}
+.sh{max-width:640px;margin-bottom:40px}
+.sh .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dot)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 12px;font-weight:800;text-wrap:balance}
+.sh p{color:var(--mute);margin:0;font-size:18px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:var(--r);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{padding:28px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(232,218,198,.12);color:var(--cream);font-weight:800;font-size:18px;margin-bottom:18px}
+.steps h3,.svc h3{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.steps p,.svc p{margin:0;color:var(--mute);font-size:16px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc .card{padding:24px}
+.svc svg{width:26px;height:26px;color:var(--cream);margin-bottom:14px}
+@media(max-width:860px){.steps,.svc{grid-template-columns:1fr}}
+/* app */
+.app .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.feat{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.feat li{display:flex;gap:14px;align-items:flex-start}
+.feat li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:rgba(232,218,198,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8dac6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.feat b{display:block}.feat span{color:var(--mute);font-size:16px}
+.shots{display:flex;gap:18px;justify-content:center}
+.shots .ph{position:relative;width:min(31%,220px);transform:none}
+.shots .ph:nth-child(2){margin-top:40px}
+@media(max-width:900px){.app .wrap{grid-template-columns:1fr}.shots{gap:12px}.shots .ph{border-radius:26px;box-shadow:0 0 0 5px #050505,0 0 0 6px #3d3d41,0 24px 50px rgba(0,0,0,.5)}}
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{padding:32px}
+.pc .big{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pc .big small{font-size:20px;color:var(--mute);font-weight:600;letter-spacing:0}
+.pc ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;color:#d8cfc4;font-size:16px}
+.pc li::before{content:"·";color:var(--dot);font-weight:800;margin-right:10px}
+.calc{padding:32px}
+.calc label{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);margin:18px 0 8px}
+.calc label b{color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:#e8dac6}
+.calc select{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:0 14px}
+.res{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:16px}
+.res div{display:flex;justify-content:space-between;color:var(--mute)}
+.res div b{color:var(--ink);font-weight:600}
+.res .tot{color:var(--ink);font-size:20px;font-weight:700;margin-top:6px}
+.res .tot b{font-size:30px;color:var(--cream);font-weight:800}
+.fine{font-size:13.5px;color:var(--dim);margin:12px 0 0}
+@media(max-width:860px){.price{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:19px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:26px;font-weight:400;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--mute);max-width:64ch}
+/* final cta */
+.final{padding:56px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 0%,rgba(170,136,100,.35),transparent 70%);pointer-events:none}
+.final h2{margin-top:0}
+.final p{color:var(--mute);margin:0 auto 28px;max-width:46ch}
+.final .cta{justify-content:center}
+footer{padding:40px 0 60px;color:var(--dim);font-size:14.5px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .sp{flex:1}
+/* login modal */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lg{padding:28px;background:linear-gradient(150deg,#1d1a17,#121112);border:1px solid rgba(255,255,255,.12);border-radius:26px;position:relative}
+.lg h3{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+.lg .t2{color:var(--mute);font-size:15px;margin:0 0 18px}
+.x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.07);font-size:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:none;min-height:38px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--ink)}
+.lg label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+.lg input{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:0 16px;font-size:17px}
+.lg input:focus{outline:2px solid rgba(232,218,198,.5);outline-offset:1px}
+.lg .btn{width:100%;margin-top:18px}
+.lg .err{min-height:20px;font-size:14px;color:#efb877;margin:8px 0 0}
+.lg .note{font-size:13.5px;color:var(--dim);margin:14px 0 0;text-align:center}
+.lg .alt{display:block;width:100%;border:0;background:none;color:var(--cream);font-weight:600;font-size:14.5px;margin-top:12px;padding:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#121112;padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast[hidden]{display:none}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap">
+ <a class="logo" href="#top">keyo<i>.</i></a>
+ <nav aria-label="Puslapio skyriai"><a href="#kaip">Kaip veikia</a><a href="#ka">Ką darome</a><a href="#programele">Programėlė</a><a href="#kaina">Kaina</a><a href="#duk">DUK</a></nav>
+ <button class="btn sm" data-login="own">Prisijungti</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow">Trumpalaikės nuomos valdymas Vilniuje ir Palangoje</span>
+  <h1>Jūsų būstas uždirba. <em>Jūs ilsitės.</em></h1>
+  <p class="lead">Perduodate raktus, o mes paruošiame skelbimus, priimame svečius, valome ir prižiūrime. Programėlėje matote kiekvieną eurą.</p>
+  <div class="cta"><a class="btn" href="#kaina">Kiek uždirbtų mano būstas?</a><button class="btn ghost" data-login="own">Prisijungti</button></div>
+  <div class="trust"><span><b>15 %</b> nuo pajamų, jokio mėnesinio mokesčio</span><span><b>24/7</b> atsakome svečiams</span><span>Išmokos <b>kada norite</b></span></div>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="ph a"><img src="img/scr-kalendorius.jpg" alt="" width="390" height="844"></div>
+  <div class="ph b"><img src="img/scr-pradzia.jpg" alt="" width="390" height="844"></div>
+ </div>
+</div></div>
+
+<section id="kaip"><div class="wrap">
+ <div class="sh"><span class="k">Kaip veikia</span><h2>Trys žingsniai, ir daugiau nieko nereikia daryti</h2><p>Užtrunka kelias minutes. Visa kita darome mes.</p></div>
+ <ol class="steps">
+  <li class="card"><h3>Užsiregistruokite</h3><p>Programėlėje įveskite adresą ir pasirinkite, kur ir kada perduosite raktus: bute, kitu adresu ar raktų dėžutėje.</p></li>
+  <li class="card"><h3>Mes paruošiame būstą</h3><p>Nufotografuojame, sukuriame skelbimus Airbnb ir Booking, nustatome kainas pagal paklausą ir renginius.</p></li>
+  <li class="card"><h3>Jūs stebite ir išsimokate</h3><p>Programėlėje matote užimtumą, valymus, išlaidas su sąskaitomis ir kiek lieka jums. Išsimokate vienu paspaudimu.</p></li>
+ </ol>
+</div></section>
+
+<section id="ka" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><span class="k">Ką darome</span><h2>Viskas, ko reikia trumpalaikei nuomai</h2></div>
+ <div class="svc">
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><h3>Skelbimai ir nuotraukos</h3><p>Profesionalios nuotraukos ir aprašymai, kurie parduoda. Airbnb, Booking ir kitos platformos.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg><h3>Kainos pagal paklausą</h3><p>Kaina keičiasi kasdien pagal sezoną, šventes ir renginius, kad būstas uždirbtų daugiausia.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><h3>Svečiai 24/7</h3><p>Atsakome per kelias minutes bet kuriuo paros metu, siunčiame įėjimo kodus, sprendžiame problemas.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg><h3>Valymas ir skalbiniai</h3><p>Po kiekvieno svečio išvalome, pakeičiame patalynę ir rankšluosčius, papildome reikmenis.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><h3>Priežiūra ir remontas</h3><p>Smulkius gedimus sutvarkome patys, o apie didesnius pranešame su nuotraukomis prieš ir po.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><h3>Ataskaitos ir sąskaitos</h3><p>Kiekviena išlaida su sąskaita, mėnesio ataskaitos ir visi dokumentai vienoje vietoje.</p></div>
+ </div>
+</div></section>
+
+<section id="programele" class="app"><div class="wrap">
+ <div>
+  <div class="sh" style="margin-bottom:0"><span class="k">Programėlė</span><h2>Viskas apie jūsų būstą telefone</h2><p>Paprasta ir aišku: matote tik tai, kas svarbu.</p></div>
+  <ul class="feat">
+   <li><div><b>Kiek lieka jums</b><span>Surinkta iš svečių, valymai, mūsų mokestis ir kitos išlaidos, viskas su sąskaitomis.</span></div></li>
+   <li><div><b>Kalendorius</b><span>Kada atvyksta svečiai, per kokią platformą ir kada valymas.</span></div></li>
+   <li><div><b>Išmokos kada norite</b><span>Paspaudžiate „Išmokėti“, ir pinigus pervedame per 1–2 darbo dienas.</span></div></li>
+   <li><div><b>Pranešimai</b><span>Apie netikėtas išlaidas, išmokas ir savaitės suvestinę.</span></div></li>
+  </ul>
+  <div class="cta" style="margin-top:30px"><button class="btn ghost" data-login="demo">Išbandyti su pavyzdiniais duomenimis</button></div>
+ </div>
+ <div class="shots" aria-hidden="true">
+  <div class="ph"><img src="img/scr-ataskaitos.jpg" alt="" width="390" height="844" loading="lazy"></div>
+  <div class="ph"><img src="img/scr-pradzia.jpg" alt="" width="390" height="844" loading="lazy"></div>
+  <div class="ph"><img src="img/scr-ismoketi.jpg" alt="" width="390" height="844" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="kaina"><div class="wrap">
+ <div class="sh"><span class="k">Kaina</span><h2>Mokate tik tada, kai būstas uždirba</h2><p>Jokio mėnesinio mokesčio ir jokių paslėptų sąlygų.</p></div>
+ <div class="price">
+  <div class="card pc">
+   <div class="big">15 %<small> nuo nuomos pajamų</small></div>
+   <ul>
+    <li>Skelbimai, nuotraukos ir kainų valdymas</li>
+    <li>Bendravimas su svečiais 24/7</li>
+    <li>Priežiūra, ataskaitos ir dokumentai</li>
+    <li>Valymas po svečių: 30–40 € pagal būsto dydį, su skalbiniais</li>
+    <li>Sutartį galite nutraukti bet kada</li>
+   </ul>
+  </div>
+  <div class="card calc" id="calc">
+   <h3 style="margin:0;font-size:22px">Kiek uždirbtų jūsų būstas?</h3>
+   <label for="c_t">Būstas</label>
+   <select id="c_t"><option value="68|30">Studija Vilniuje</option><option value="92|35" selected>2 kambarių butas Vilniuje</option><option value="120|40">3 kambarių butas Vilniuje</option><option value="105|40">Butas Palangoje</option></select>
+   <label for="c_p">Vidutinė nakties kaina <b id="o_p"></b></label><input type="range" id="c_p" min="40" max="220" step="1">
+   <label for="c_o">Užimtumas <b id="o_o"></b></label><input type="range" id="c_o" min="30" max="95" step="1" value="72">
+   <div class="res" aria-live="polite">
+    <div>Surinkta iš svečių per mėnesį <b id="r_in"></b></div>
+    <div>Valymai <b id="r_cl"></b></div>
+    <div>Keyo mokestis 15 % <b id="r_fee"></b></div>
+    <div class="tot">Jums lieka <b id="r_own"></b></div>
+   </div>
+   <p class="fine">Apytikslis skaičiavimas: sumos po platformų mokesčių, ~3 naktys vienam svečiui. Tikslų įvertinimą jūsų būstui atsiųsime nemokamai.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="duk"><div class="wrap faq">
+ <div class="sh"><span class="k">DUK</span><h2>Dažni klausimai</h2></div>
+ <details><summary>Ar trumpalaikė nuoma mano bute legali?</summary><p>Lietuvoje trumpalaikė nuoma leidžiama, bet reikalavimai keičiasi. Prieš pradedant patikriname jūsų namo ir savivaldybės taisykles, užregistruojame veiklą ir svečius pagal įstatymus.</p></details>
+ <details><summary>Kas atsitinka, jei svečias ką nors sugadina?</summary><p>Apie žalą pranešame iškart su nuotraukomis, o žalos atlyginimo reikalaujame per platformą (Airbnb ir Booking turi žalos apsaugos programas). Smulkius dalykus sutvarkome patys.</p></details>
+ <details><summary>Kada gaunu pinigus?</summary><p>Kai platforma perveda pinigus už viešnagę, jie atsiranda jūsų balanse programėlėje. Išsimokėti galite bet kada, pinigus pervedame per 1–2 darbo dienas.</p></details>
+ <details><summary>Ar galiu pats apsistoti savo bute?</summary><p>Žinoma. Programėlėje pažymite dienas, ir jos neparduodamos svečiams.</p></details>
+ <details><summary>Ką reikia padaryti man?</summary><p>Tik užsiregistruoti ir perduoti raktus. Po to nieko daryti nereikia, tik stebėti programėlėje, kaip viskas vyksta.</p></details>
+ <details><summary>Ar galiu nutraukti sutartį?</summary><p>Taip, bet kada, įspėję prieš 30 dienų, kad spėtume užbaigti jau priimtus užsakymus.</p></details>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+ <div class="card final">
+  <h2>Pradėkime nuo jūsų būsto</h2>
+  <p>Užsiregistruokite per kelias minutes. Susisieksime, aptarsime sąlygas ir susitarsime dėl raktų.</p>
+  <div class="cta"><button class="btn" data-login="new">Užsiregistruoti</button><a class="btn ghost" href="mailto:labas@keyo.lt">labas@keyo.lt</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span class="logo" style="font-size:22px">keyo<i>.</i></span><span>© 2027 Keyo, MB</span><span class="sp"></span>
+ <a href="#duk">DUK</a><a href="mailto:labas@keyo.lt">Kontaktai</a><button class="lnk" data-login="team" style="border:0;background:none;color:var(--mute);padding:0;font-size:14.5px">Komandai</button>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="lgh"><div class="lg">
+ <button class="x" data-close aria-label="Uždaryti">✕</button>
+ <div id="lgb"></div>
+</div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)};
+const eur=new Intl.NumberFormat('lt-LT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>8),{passive:true});
+
+/* Skaičiuoklė */
+const cT=$('#c_t'),cP=$('#c_p'),cO=$('#c_o');
+const setType=()=>{cP.value=cT.value.split('|')[0];calc()};
+function calc(){const p=+cP.value,o=+cO.value/100,cl=+cT.value.split('|')[1];
+ const nights=Math.round(30*o),inc=Math.round(p*nights),cleans=Math.max(1,Math.round(nights/3)),clS=cleans*cl,fee=Math.round(inc*.15),own=inc-clS-fee;
+ $('#o_p').textContent=p+' €';$('#o_o').textContent=Math.round(o*100)+' % · '+nights+' n.';
+ $('#r_in').textContent=eur.format(inc);$('#r_cl').textContent='−'+eur.format(clS)+' ('+cleans+')';$('#r_fee').textContent='−'+eur.format(fee);$('#r_own').textContent=eur.format(own)}
+cT.addEventListener('change',setType);cP.addEventListener('input',calc);cO.addEventListener('input',calc);setType();
+
+/* Prisijungimas. Prototipe: jokių tikrų paskyrų, telefonas ir kodas netikrinami. */
+const dlg=$('#dlg'),lgb=$('#lgb');let role='own',step=1;
+const ROLE={own:'Savininkas',team:'Komanda'};
+function view(){
+ const tabs=`<div class="tabs" role="tablist">${Object.keys(ROLE).map(k=>`<button role="tab" data-role="${k}" aria-selected="${role===k}">${ROLE[k]}</button>`).join('')}</div>`;
+ if(role==='own'){
+  lgb.innerHTML=step===1?`<h3 id="lgh">Prisijungti</h3><p class="t2">Savininkams. Įveskite telefono numerį, atsiųsime kodą.</p>${tabs}
+  <form id="f1" novalidate><label for="l_tel">Telefono numeris</label><input id="l_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+370 600 00000"><p class="err" id="er"></p><button class="btn">Siųsti kodą</button></form>
+  <button class="alt" data-go="demo">Išbandyti su pavyzdiniais duomenimis</button><p class="note">Naujas savininkas? Užsiregistruosite po kodo įvedimo.</p>`
+  :`<h3 id="lgh">Įveskite kodą</h3><p class="t2">Išsiuntėme SMS su 6 skaitmenų kodu.</p>
+  <form id="f2" novalidate><label for="l_code">Kodas</label><input id="l_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><p class="err" id="er">Prototipe tinka bet kokie 6 skaitmenys.</p><button class="btn">Prisijungti</button></form><button class="alt" data-step="1">Pakeisti numerį</button>`}
+ else{
+  lgb.innerHTML=`<h3 id="lgh">Komandos prisijungimas</h3><p class="t2">Valytojams, koordinatoriams ir administratoriui.</p>${tabs}
+  <form id="f3" novalidate><label for="l_em">El. paštas</label><input id="l_em" type="email" autocomplete="username" placeholder="vardas@keyo.lt"><label for="l_pw">Slaptažodis</label><input id="l_pw" type="password" autocomplete="current-password" placeholder="••••••••"><p class="err" id="er"></p><button class="btn">Prisijungti</button></form>
+  <p class="note">Prototipe: el. paštas su „admin“ atidaro valdymo portalą, bet koks kitas atidaro valytojos vaizdą.</p>`}
+ bind()}
+function bind(){
+ const f1=$('#f1'),f2=$('#f2'),f3=$('#f3');
+ f1&&f1.addEventListener('submit',e=>{e.preventDefault();const v=$('#l_tel').value.replace(/[\s-]/g,'');if(!/^\+?\d{8,12}$/.test(v)){$('#er').textContent='Patikrinkite telefono numerį.';return}step=2;view();$('#l_code').focus()});
+ f2&&f2.addEventListener('submit',e=>{e.preventDefault();if(!/^\d{6}$/.test($('#l_code').value.trim())){$('#er').textContent='Įveskite 6 skaitmenis.';return}go('demo')});
+ f3&&f3.addEventListener('submit',e=>{e.preventDefault();const m=$('#l_em').value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$('#er').textContent='Įveskite el. pašto adresą.';return}if(!$('#l_pw').value){$('#er').textContent='Įveskite slaptažodį.';return}go(/admin/i.test(m)?'admin':'cleaner')});
+}
+function open(r){role=r==='team'?'team':'own';step=1;view();dlg.showModal();const i=lgb.querySelector('input');if(i)setTimeout(()=>i.focus(),30)}
+function go(where){
+ try{if(where==='demo')localStorage.setItem('raktas-state',JSON.stringify({mode:'demo',base:'demo',scr:''}));
+  if(where==='new')localStorage.setItem('raktas-state',JSON.stringify({mode:'flow',scr:'reg',user:{},ob:null}));
+  if(where==='cleaner')localStorage.setItem('raktas-state',JSON.stringify({mode:'cleaner',prevMode:'demo',base:'demo',scr:''}))}catch(e){}
+ location.href=where==='admin'?'admin.html':'app.html'+(where==='cleaner'?'#grafikas':'#pradzia')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-login],[data-close],[data-role],[data-go],[data-step]');if(!t)return;const d=t.dataset;
+ if(d.login){if(d.login==='demo')go('demo');else if(d.login==='new')go('new');else open(d.login)}
+ else if('close' in d)dlg.close();
+ else if(d.role){role=d.role;step=1;view()}
+ else if(d.go)go(d.go);
+ else if(d.step){step=+d.step;view()}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>

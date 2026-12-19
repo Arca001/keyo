@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Keyo valdymas">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keyo valdymas</title>
+<meta name="claude:search" content="Internal management portal prototype (Lithuanian) for a short-term rental management team: today overview, multi-apartment booking timeline, cleaning schedule with mark-as-cleaned, unified guest inbox for Airbnb, Booking and Vrbo with AI-suggested replies, issues tracker, owner payout requests with mark-as-paid, owners list and an AI action log. Mock data behind a data layer meant to be swapped for a PMS API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f3efe9;--mute:#a59d93;--dim:#6f6861;--line:rgba(255,255,255,.1);--cream:#e8dac6;--dot:#c9a57a;
+--air:#e06a73;--bk:#5b86d6;--vr:#d9a441;--ok:#7cc59a;--warn:#e0a45c;--bad:#e06a73;
+--card:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.025));--r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 100% 0%,rgba(138,111,85,.5),rgba(138,111,85,.15) 45%,transparent 78%),radial-gradient(40% 25% at 0% 85%,rgba(110,88,67,.35),transparent 80%),radial-gradient(60% 34% at 100% 104%,rgba(74,60,48,.45),transparent 78%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--cream)}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);background:rgba(10,10,11,.45);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em;padding:0 10px 18px}
+.logo i{color:var(--dot);font-style:normal}
+.logo small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:10px 12px;border-radius:12px;color:var(--mute);font-weight:600;text-align:left}
+nav button svg{width:19px;height:19px;flex:none}
+nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+nav button[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+nav .bd{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--cream);color:#1a1512;font-size:12px;font-weight:800;display:grid;place-items:center}
+.src{margin-top:auto;padding:12px;border-radius:14px;border:1px dashed rgba(232,218,198,.25);font-size:12.5px;color:var(--mute)}
+.src b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:13px;margin-bottom:3px}
+.src b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn)}
+main{padding:26px 32px 60px;min-width:0}
+.top{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px}
+.top h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.top p{margin:2px 0 0;color:var(--mute)}
+.top .sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}
+.pad{padding:18px}
+h2{font-size:17px;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{padding:15px 16px;text-align:left;border:1px solid var(--line)}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi.hot b{color:var(--cream)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .tx{flex:1;min-width:0}
+.row .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t2{color:var(--mute);font-size:13px}
+.row.btn{cursor:pointer;border-radius:12px;margin:0 -8px;padding:11px 8px}
+.row.btn:hover{background:rgba(255,255,255,.04)}
+.pl{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.pl.Airbnb{color:var(--air)}.pl.Booking{color:var(--bk)}.pl.Vrbo{color:var(--vr)}
+.tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute);white-space:nowrap}
+.tag.ok{background:rgba(124,197,154,.14);color:var(--ok)}
+.tag.warn{background:rgba(224,164,92,.15);color:var(--warn)}
+.tag.bad{background:rgba(224,106,115,.15);color:var(--bad)}
+.tag.cl{background:rgba(232,218,198,.14);color:var(--cream)}
+.b{border:1px solid var(--line);background:rgba(255,255,255,.06);padding:8px 14px;border-radius:11px;font-weight:600;white-space:nowrap}
+.b:hover{background:rgba(255,255,255,.1)}
+.b.pri{background:var(--cream);color:#1a1512;border-color:transparent}
+.b.pri:hover{background:#f3e9da}
+.b.sm{padding:6px 11px;font-size:13px;border-radius:10px}
+.b:disabled{opacity:.45;cursor:default}
+.empty{color:var(--mute);padding:10px 0}
+.amt{font-weight:700;white-space:nowrap}
+/* Kalendorius */
+.tl{overflow-x:auto}
+.tlg{display:grid;min-width:1100px}
+.tlh{font-size:12px;color:var(--mute);text-align:center;padding:6px 0 8px;border-left:1px solid var(--line)}
+.tlh b{display:block;color:var(--ink);font-size:14px}
+.tlh.today{color:var(--cream)}.tlh.today b{color:var(--cream)}
+.tlh.we{background:rgba(255,255,255,.025)}
+.tln{padding:10px 14px 10px 0;font-weight:600;font-size:13.5px;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;position:sticky;left:0;background:rgba(14,13,12,.85);z-index:2}
+.tln span{color:var(--mute);font-weight:500;font-size:12px}
+.tlc{border-top:1px solid var(--line);border-left:1px solid var(--line);position:relative;min-height:56px}
+.tlc.we{background:rgba(255,255,255,.025)}
+.tlc.today{background:rgba(232,218,198,.06)}
+.bar{position:relative;z-index:1;margin:10px 2px;height:36px;border-radius:10px;padding:0 10px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#141110;overflow:hidden;white-space:nowrap;border:0;text-align:left;cursor:pointer}
+.bar.Airbnb{background:linear-gradient(135deg,#f08a92,#d65b65)}.bar.Booking{background:linear-gradient(135deg,#86a6e6,#4c78c9)}.bar.Vrbo{background:linear-gradient(135deg,#eec06a,#cf9835)}
+.bar.past{opacity:.45}
+.bar small{font-weight:600;opacity:.75}
+.clm{position:absolute;z-index:3;bottom:4px;width:16px;height:16px;border-radius:50%;background:var(--cream);color:#1a1512;font-size:10px;display:grid;place-items:center;transform:translateX(-50%);box-shadow:0 0 0 3px rgba(10,10,11,.8)}
+.clm.done{background:var(--ok)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:12px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px;display:block}
+/* Valymai */
+.day{margin-bottom:18px}
+.day>h3{margin:0 0 10px;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.clean{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:14px;align-items:center;padding:14px 18px;margin-bottom:10px}
+.clean .t2{color:var(--mute);font-size:13px}
+.clean select{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.clean.done{opacity:.6}
+/* Žinutės */
+.inbox{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 140px);min-height:520px;overflow:hidden}
+.thl{border-right:1px solid var(--line);overflow-y:auto}
+.thl .f{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:none;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--cream);color:#1a1512;border-color:transparent}
+.th{display:flex;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.th:hover{background:rgba(255,255,255,.03)}
+.th[aria-current=true]{background:rgba(255,255,255,.07)}
+.th .tx{flex:1;min-width:0}
+.th .t1{font-weight:700;display:flex;gap:6px;align-items:center}
+.th .t2{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .tm{color:var(--dim);font-size:12px;margin-left:auto;font-weight:500}
+.ud{width:8px;height:8px;border-radius:50%;background:var(--cream);flex:none}
+.conv{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ch{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.ch .tx{flex:1}
+.ch .t2{color:var(--mute);font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:72%;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.m.host,.m.claude{align-self:flex-end;background:rgba(232,218,198,.13);border-color:rgba(232,218,198,.2)}
+.m .w{font-size:11.5px;color:var(--mute);margin-bottom:3px;font-weight:600}
+.m.claude .w{color:var(--cream)}
+.m.sys{align-self:center;background:none;border:0;color:var(--dim);font-size:12.5px;padding:2px}
+.cmp{border-top:1px solid var(--line);padding:12px 14px;display:grid;gap:8px}
+.cmp textarea{width:100%;min-height:64px;resize:vertical;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cmp .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cmp .acts .sp{flex:1}
+.sug{font-size:13px;color:var(--mute);padding:10px 12px;border-radius:12px;border:1px dashed rgba(232,218,198,.3)}
+.sug b{color:var(--cream)}
+/* Problemos, išmokėjimai */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:0 12px 10px}
+.tbl td{padding:13px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl td .t2{color:var(--mute);font-size:12.5px}
+.tbl select{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+.iban{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.02em}
+.pri-h{color:var(--bad)}.pri-m{color:var(--warn)}.pri-l{color:var(--mute)}
+/* Žurnalas */
+.log{position:relative;padding-left:22px}
+.log::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.le{position:relative;padding:0 0 16px}
+.le::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px rgba(10,10,11,.9)}
+.le.you::before{background:var(--ok)}
+.le .t2{color:var(--mute);font-size:12.5px}
+/* Langas */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:41;padding:22px;overflow-y:auto;background:#141211;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s ease}
+.open .scrim{display:block}.open .drawer{transform:none}
+.drawer .x{float:right;border:0;background:rgba(255,255,255,.08);width:34px;height:34px;border-radius:10px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;margin:14px 0}
+.kv span{color:var(--mute)}
+.fld{display:grid;gap:5px;margin-bottom:12px}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:var(--cream);color:#1a1512;font-weight:700;padding:11px 18px;border-radius:12px;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.mb{display:none}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:800px){
+ html,body{overflow-x:hidden}
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:30;border-right:0;border-top:1px solid var(--line);overflow-x:auto}
+ aside .logo,aside .src{display:none}
+ nav{display:flex;gap:2px}
+ nav button{flex-direction:column;gap:3px;font-size:10.5px;padding:7px 8px;min-width:64px}
+ nav .bd{position:absolute;margin:0 0 0 18px;min-width:17px;height:17px;font-size:10px;padding:0 4px}
+ nav button{position:relative}
+ main{padding:18px 14px 100px}
+ .kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}
+ .clean{grid-template-columns:1fr;gap:8px}
+ .inbox{grid-template-columns:1fr;height:auto}
+ .thl{max-height:300px}
+ .mb{display:block}
+ .tbl th:nth-child(n+4),.tbl td:nth-child(n+4):not(:last-child){display:none}
+}
+
+.wk{margin-bottom:14px;overflow-x:auto}
+.wkg{display:grid;grid-template-columns:170px repeat(7,minmax(118px,1fr));min-width:1000px}
+.wkh{padding:4px 8px 10px;font-size:12px;color:var(--mute)}
+.wkh b{display:block;font-size:14px;color:var(--ink)}
+.wkh.today,.wkh.today b{color:var(--cream)}
+.wkn{padding:10px 10px 10px 0;border-top:1px solid var(--line);font-weight:700;font-size:13.5px}
+.wkn span{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.wkc{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:5px;min-height:74px}
+.wkc.today{background:rgba(232,218,198,.06)}
+.wkc.past{opacity:.55}
+.wkc .fr{color:var(--dim);font-size:12px;margin:auto}
+.ev{display:flex;gap:6px;align-items:flex-start;text-align:left;width:100%;border:0;border-radius:9px;padding:6px 7px;font-size:12px;line-height:1.3;background:rgba(255,255,255,.06);color:var(--ink)}
+button.ev{cursor:pointer}button.ev:hover{background:rgba(255,255,255,.11)}
+.ev b{font-weight:700}
+.ev i{display:block;font-style:normal;color:var(--mute);font-size:11.5px}
+.ev .ei{font-weight:800;flex:none;width:12px}
+.ev.in,.ev.out,.ev.stay{border-left:3px solid var(--air)}
+.ev.Booking{border-left-color:var(--bk)}.ev.Vrbo{border-left-color:var(--vr)}
+.ev.stay{background:none;color:var(--mute);padding:4px 7px}
+.ev.cln{background:rgba(232,218,198,.12);color:var(--cream)}
+.ev.cln i{color:rgba(232,218,198,.7)}
+.ev.cln.done{background:rgba(124,197,154,.12);color:var(--ok)}
+.ev.cln.done i{color:rgba(124,197,154,.7)}
+
+.cvg{display:grid;grid-template-columns:1fr 280px;height:100%;min-height:0}
+.cvm{display:flex;flex-direction:column;min-width:0;min-height:0}
+.stl{border-left:1px solid var(--line);padding:16px;overflow-y:auto}
+.stl .t2{color:var(--mute);font-size:13px;margin:2px 0 10px}
+.vd{font-size:12.5px;padding:10px 11px;border-radius:12px;margin-bottom:14px;line-height:1.4}
+.vd.info{background:rgba(232,218,198,.1);border-color:rgba(232,218,198,.28)}
+.vd.ok{background:rgba(124,197,154,.12);color:#cfe9d8}.vd.ok b{color:var(--ok)}
+.vd.warn{background:rgba(224,164,92,.13);color:#f0dcc2}.vd.warn b{color:var(--warn)}
+.tlx{position:relative;margin-bottom:8px}
+.tx2{display:grid;grid-template-columns:78px 18px 1fr;gap:6px;align-items:start;padding-bottom:14px;position:relative}
+.tx2 .dd{font-size:11.5px;color:var(--mute);line-height:1.25}.tx2 .dd b{color:var(--ink);font-size:12.5px}
+.tx2 .dt{width:12px;height:12px;border-radius:50%;margin-top:3px;background:var(--mute);position:relative;z-index:1;box-shadow:0 0 0 3px #151312}
+.tx2:not(:last-child)::after{content:"";position:absolute;left:89px;top:16px;bottom:0;width:2px;background:var(--line)}
+.tx2 .xx{font-size:12.5px}.tx2 .xx i{display:block;font-style:normal;color:var(--mute);font-size:11.5px}
+.tx2.cln .dt{background:var(--cream)}.tx2.done .dt{background:var(--ok)}.tx2.in .dt{background:var(--air)}.tx2.in .xx b{color:var(--cream)}
+@media(max-width:1100px){.cvg{grid-template-columns:1fr}.stl{border-left:0;border-top:1px solid var(--line)}}
+
+.wkn{border-top:2px solid rgba(255,255,255,.16)!important;padding-left:10px!important}
+.wkc{border-top:2px solid rgba(255,255,255,.16)!important;border-left:1px solid rgba(255,255,255,.12)!important}
+.z1{background:rgba(255,255,255,.035)}
+.wkn.z0,.wkn.z1{border-radius:0}
+.wkg .hl{background:rgba(232,218,198,.08)!important}
+.wkc.today{box-shadow:inset 0 0 0 1px rgba(232,218,198,.25)}
+.wkc.past{opacity:.78}
+.rl2{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev{background:rgba(255,255,255,.1);font-size:12.5px}
+.ev i{color:#bdb4a9}
+.ev.stay{background:rgba(255,255,255,.05);color:#cfc6bb}
+.ev.cln{background:rgba(232,218,198,.2)}
+.ev.cln.done{background:rgba(124,197,154,.18)}
+.wkc .fr{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside>
+  <div class="logo">keyo<i>.</i><small>Valdymas</small></div>
+  <nav id="nav"></nav>
+  <div class="src"><b>Pavyzdiniai duomenys</b>Hospitable dar neprijungtas. Prijungus čia bus tikri užsakymai, žinutės ir valymai.</div>
+ </aside>
+ <main id="main"></main>
+</div>
+<div class="scrim" data-act="close"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* =====================================================================
+   DUOMENŲ SLUOKSNIS
+   Visa programa duomenis gauna tik per API objektą. Dabar jis grąžina
+   pavyzdinius duomenis. Prijungus Hospitable (ar kitą PMS), pakeičiami
+   tik šie metodai: jie kreipsis į mūsų serverį, o šis į Hospitable API.
+   Laukų pavadinimai parinkti pagal Hospitable API (reservations,
+   properties, messages), kad keisti reikėtų kuo mažiau.
+   ===================================================================== */
+const DAY=864e5;
+const T0=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const addD=(d,n)=>new Date(d.getTime()+n*DAY);
+const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const pick=a=>a[Math.floor(R()*a.length)];
+
+const OWNERS=[
+ {id:'o1',name:'Algirdas Kazlauskas',phone:'+370 600 00000',bank:'Swedbank',iban:'LT12 7300 0101 2345 4821'},
+ {id:'o2',name:'Rasa Petrauskienė',phone:'+370 611 11111',bank:'SEB',iban:'LT45 7044 0600 0987 1130'},
+ {id:'o3',name:'Tomas Jankauskas',phone:'+370 622 22222',bank:'Revolut',iban:'LT08 3250 0123 4567 7702'},
+ {id:'o4',name:'Laura Vaitkė',phone:'+370 633 33333',bank:'Banco Sabadell',iban:'ES91 0081 0216 7300 0123 4567'}];
+const LISTINGS=[
+ {id:'s',name:'Senamiesčio studija',city:'Vilnius',owner:'o1',rate:85,cleaner:'Rūta',code:'4821'},
+ {id:'u',name:'Užupio butas',city:'Vilnius',owner:'o1',rate:95,cleaner:'Ieva',code:'1973'},
+ {id:'p',name:'Palangos apartamentai',city:'Palanga',owner:'o1',rate:110,cleaner:'Gintarė',code:'5560'},
+ {id:'z',name:'Žvėryno butas',city:'Vilnius',owner:'o2',rate:90,cleaner:'Rūta',code:'3307'},
+ {id:'n',name:'Naujamiesčio loftas',city:'Vilnius',owner:'o3',rate:120,cleaner:'Ieva',code:'8812'},
+ {id:'a',name:'Alikantės apartamentai',city:'Alikantė',owner:'o4',rate:105,cleaner:'Carmen',code:'2290'}];
+/* Savininko ir mūsų suvesta informacija apie būstą (tikroje sistemoje: iš savininko anketos programėlėje) */
+const INFO={
+ s:{parking:'Mokama gatvėje (~1,5 €/val.), nemokama aikštelė už 300 m (Pylimo g.)',pets:'Negalima (savininko sprendimas)',amen:'Plaukų džiovintuvas vonioje, lygintuvas spintoje prie įėjimo, kavos aparatas',boiler:'Vandens šildytuvo jungiklis vonios spintelėje',late:'Savarankiškas įsiregistravimas 24/7, spynelė prie durų'},
+ u:{parking:'Kiemas su vartais, 1 vieta (vartų kodas siunčiamas su spynelės kodu)',pets:'Maži šunys galimi, +20 € valymo mokestis',amen:'Plaukų džiovintuvas, lygintuvas, skalbimo mašina',boiler:'Dujinis katilas virtuvėje, mygtukas „Reset“ apačioje',late:'Savarankiškas įsiregistravimas 24/7'},
+ p:{parking:'Nemokama vieta požeminėje aikštelėje, Nr. 14',pets:'Negalima',amen:'Plaukų džiovintuvas, lygintuvas, paplūdimio rankšluosčiai',boiler:'Bendras pastato šildymas; gedimus taiso administratorius (+370 600 00000)',late:'Raktai seife prie laiptinės, 24/7'},
+ z:{parking:'Nemokama gatvėje',pets:'Galima, be papildomo mokesčio',amen:'Plaukų džiovintuvas, lygintuvas',boiler:'Elektrinis šildytuvas vonioje, jungiklis koridoriuje',late:'Savarankiškas įsiregistravimas 24/7'},
+ n:{parking:'Mokama aikštelė „Unipark“ šalia namo',pets:'Negalima',amen:'Plaukų džiovintuvas, lygintuvas, darbo stalas',boiler:'Šildytuvo jungiklis spintoje prie įėjimo (pastaba: dažnai išsijungia saugiklis)',late:'Savarankiškas įsiregistravimas 24/7'},
+ a:{parking:'Garažas pastate, vieta P-07',pets:'Negalima',amen:'Plaukų džiovintuvas, oro kondicionierius, paplūdimio skėtis',boiler:'Elektrinis šildytuvas virtuvės spintelėje',late:'Seifas prie įėjimo, 24/7'}};
+const CLEANERS=['Rūta','Ieva','Gintarė','Carmen'];
+const NAMES=['Jonas V.','Marta K.','Lukas P.','Anna S.','Thomas B.','Emma L.','Paulius R.','Sofia M.','David W.','Greta Ž.','Mantas J.','Laura G.','Oliver H.','Ieva D.','Mateo R.','Julia N.'];
+
+const RES=[];let rid=7100;
+LISTINGS.forEach(l=>{let d=-24+Math.floor(R()*3);
+ while(d<45){const n=1+Math.floor(R()*4);const r=R();const platform=r<.55?'Airbnb':r<.88?'Booking':'Vrbo';
+  RES.push({id:'R'+(rid++),listing_id:l.id,platform,guest:{name:pick(NAMES)},check_in:addD(T0,d),check_out:addD(T0,d+n),nights:n,guests:1+Math.floor(R()*3),payout:n*Math.round(l.rate*(.85+R()*.3)),arrival:pick(['15:00','16:00','17:30','19:00','21:00']),status:'accepted'});
+  d+=n+Math.floor(R()*3)}});
+
+const KEY='keyo-admin-v1';
+let ST={cleanDone:{},cleanWho:{},paid:{},issues:null,threads:null,log:null};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)ST=Object.assign(ST,x)}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+
+/* Valymai: po kiekvieno išvykimo */
+const CLEANS=RES.map(r=>{const next=RES.find(x=>x.listing_id===r.listing_id&&same(x.check_in,r.check_out));
+ return{id:'C'+r.id.slice(1),listing_id:r.listing_id,date:r.check_out,after:r.id,next:next?next.id:null}});
+
+/* Žinutės: pavyzdiniai pokalbiai su artimiausiais svečiais */
+function seedThreads(){
+ const near=RES.filter(r=>r.check_in>=addD(T0,-2)&&r.check_in<=addD(T0,6)).slice(0,9);
+ const S=[
+  [['guest','Labas! Kada galime atvykti ir kaip gauti raktus?'],['claude','Sveiki! Įsiregistruoti galite nuo 15:00. Raktai yra spynelėje prie durų, kodą atsiųsime atvykimo dieną 12:00. Laukiame jūsų!']],
+  [['guest','Hi, is there parking near the apartment?'],['claude','Hi! Yes, there is paid street parking right outside (about 1.5 € per hour) and a free lot 300 m away. I will send directions on the day of arrival.'],['guest','Perfect, thank you!']],
+  [['guest','Sveiki, ar galima atvykti anksčiau, apie 12 val.?']],
+  [['guest','Hello, the shower is not getting hot water. Can you help?']],
+  [['guest','Ar bute yra plaukų džiovintuvas ir lygintuvas?'],['claude','Taip, plaukų džiovintuvas yra vonios spintelėje, o lygintuvas su lyginimo lenta spintoje prie įėjimo.']],
+  [['guest','We will arrive late, around 23:00. Is that ok?'],['claude','No problem at all! Self check-in works 24/7. The lockbox code will be sent at 12:00 on your arrival day.']],
+  [['guest','Labas, palikau įkroviklį bute. Ar galite jį išsiųsti?']],
+  [['guest','Hi! Can we bring a small dog?']],
+  [['guest','Ačiū už puikią viešnagę, viskas buvo tobula!'],['claude','Labai ačiū, džiaugiamės! Būsime dėkingi, jei paliksite atsiliepimą. Laukiame sugrįžtant!']]];
+ return near.map((r,i)=>{const sc=S[i%S.length];const base=addD(r.check_in,-1).getTime()+9*36e5;
+  return{id:'T'+r.id.slice(1),reservation_id:r.id,platform:r.platform,unread:sc[sc.length-1][0]==='guest',issue:false,
+   messages:sc.map((m,j)=>({from:m[0],text:m[1],at:base+j*47*6e4}))}})}
+if(!ST.threads)ST.threads=seedThreads();
+
+if(!ST.issues)ST.issues=[
+ {id:'I1',title:'Nekaista vanduo duše',listing_id:'n',from:'Svečias',prio:'h',status:'Nauja',note:'Svečias parašė per Booking. Reikia meistro šiandien.',at:T0.getTime()+8*36e5},
+ {id:'I2',title:'Sulūžo virdulys',listing_id:'s',from:'Valytoja Rūta',prio:'m',status:'Vykdoma',note:'Nupirkti naują iki penktadienio.',at:addD(T0,-1).getTime()+14*36e5},
+ {id:'I3',title:'Įbrėžimas ant sienos koridoriuje',listing_id:'u',from:'Valytoja Ieva',prio:'l',status:'Vykdoma',note:'Meistras A. K. užtaisys kitą savaitę. Prieš ir po nuotraukos savininkui.',at:addD(T0,-3).getTime()+11*36e5},
+ {id:'I4',title:'Baigiasi kava ir arbata',listing_id:'p',from:'Valytoja Gintarė',prio:'l',status:'Išspręsta',note:'Papildyta.',at:addD(T0,-5).getTime()+10*36e5}];
+
+const PAYREQ=[
+ {id:'P1',owner:'o1',amount:400,requested:addD(T0,0).getTime()+7*36e5},
+ {id:'P2',owner:'o2',amount:1150,requested:addD(T0,-1).getTime()+19*36e5},
+ {id:'P3',owner:'o3',amount:820,requested:addD(T0,-2).getTime()+10*36e5},
+ {id:'P0',owner:'o1',amount:2900,requested:addD(T0,-12).getTime()+9*36e5,paidAt:addD(T0,-11).getTime()},
+ {id:'P00',owner:'o4',amount:1600,requested:addD(T0,-9).getTime()+9*36e5,paidAt:addD(T0,-8).getTime()}];
+const BAL={o1:1240,o2:1680,o3:1010,o4:930};
+
+if(!ST.log)ST.log=[
+ {who:'claude',t:'Atsakė svečiui apie įsiregistravimą ir raktus',sub:'Senamiesčio studija · Airbnb',at:T0.getTime()+9*36e5+12*6e4},
+ {who:'claude',t:'Pakeitė savaitgalio kainas pagal PriceLabs (+12 %)',sub:'Užupio butas, Žvėryno butas',at:T0.getTime()+7*36e5},
+ {who:'claude',t:'Paskyrė valymus šiandienai',sub:'5 valymai · Rūta, Ieva, Gintarė',at:T0.getTime()+6*36e5+30*6e4},
+ {who:'claude',t:'Pažymėjo problemą: nekaista vanduo',sub:'Naujamiesčio loftas · iš svečio žinutės',at:T0.getTime()+8*36e5+2*6e4},
+ {who:'claude',t:'Išsiuntė spynelės kodus atvykstantiems svečiams',sub:'3 svečiai',at:addD(T0,-1).getTime()+12*36e5},
+ {who:'claude',t:'Paprašė atsiliepimo po išvykimo',sub:'4 svečiai',at:addD(T0,-1).getTime()+13*36e5},
+ {who:'claude',t:'Paruošė savaitės suvestinę savininkams',sub:'Bus išsiųsta pirmadienį 9:00',at:addD(T0,-2).getTime()+18*36e5}];
+persist();
+
+const API={
+ listings:()=>LISTINGS,
+ owners:()=>OWNERS,
+ reservations:(from,to)=>RES.filter(r=>r.check_out>from&&r.check_in<to),
+ reservation:id=>RES.find(r=>r.id===id),
+ cleanings:(from,to)=>CLEANS.filter(c=>c.date>=from&&c.date<to).map(c=>({...c,status:ST.cleanDone[c.id]?'done':c.date<T0?'done':'planned',cleaner:ST.cleanWho[c.id]||LST(c.listing_id).cleaner})),
+ markCleaned:(id,v)=>{ST.cleanDone[id]=v;persist()},
+ assignCleaner:(id,who)=>{ST.cleanWho[id]=who;persist()},
+ threads:()=>ST.threads,
+ sendMessage:(tid,text,from)=>{const t=ST.threads.find(x=>x.id===tid);t.messages.push({from:from||'host',text,at:Date.now()});t.unread=false;persist()},
+ issues:()=>ST.issues,
+ addIssue:x=>{ST.issues.unshift(x);persist()},
+ setIssue:(id,k,v)=>{const i=ST.issues.find(x=>x.id===id);i[k]=v;persist()},
+ payoutRequests:()=>PAYREQ.map(p=>({...p,paidAt:p.paidAt||ST.paid[p.id]||null})),
+ markPaid:id=>{ST.paid[id]=Date.now();persist()},
+ log:()=>ST.log,
+ addLog:(t,sub,who)=>{ST.log.unshift({who:who||'you',t,sub,at:Date.now()});persist()}
+};
+const LST=id=>LISTINGS.find(l=>l.id===id);
+const OWN=id=>OWNERS.find(o=>o.id===id);
+
+/* ===================== PAGALBINĖS ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=new Intl.NumberFormat('lt-LT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const MONG=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const WD=['Sk','Pr','An','Tr','Kt','Pn','Še'];
+const WDL=['sekmadienis','pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis'];
+const fd=d=>`${MONG[d.getMonth()]} ${d.getDate()} d.`;
+const dayName=d=>same(d,T0)?'Šiandien':same(d,addD(T0,1))?'Rytoj':same(d,addD(T0,-1))?'Vakar':WDL[d.getDay()][0].toUpperCase()+WDL[d.getDay()].slice(1);
+const tm=ms=>{const d=new Date(ms);const h=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return same(d,T0)?h:fd(d)+' '+h};
+const PLAB={Airbnb:'Ab',Booking:'Bk',Vrbo:'Vr'};
+const pl=p=>`<div class="pl ${p}" title="${p}">${PLAB[p]}</div>`;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+ broom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6M12 6l6 6-5 5a3 3 0 0 1-4 0l-3-3a3 3 0 0 1 0-4z"/><path d="M6 14l-3 7 7-3"/></svg>',
+ msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>',
+ pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19M7 15h3"/></svg>',
+ own:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
+ log:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>'};
+
+/* ===================== NAVIGACIJA ===================== */
+const PAGES=[['siandien','Šiandien','home'],['kalendorius','Kalendorius','cal'],['valymai','Valymai','broom'],['zinutes','Žinutės','msg'],['problemos','Problemos','warn'],['ismokejimai','Išmokėjimai','pay'],['savininkai','Savininkai','own'],['claude','Claude žurnalas','log']];
+let page=(location.hash.slice(1)||'siandien');if(!PAGES.some(p=>p[0]===page))page='siandien';
+const counts=()=>({zinutes:API.threads().filter(t=>t.unread).length,problemos:API.issues().filter(i=>i.status!=='Išspręsta').length,ismokejimai:API.payoutRequests().filter(p=>!p.paidAt).length,valymai:API.cleanings(T0,addD(T0,1)).filter(c=>c.status!=='done').length});
+function renderNav(){const c=counts();$('#nav').innerHTML=PAGES.map(([id,t,ic])=>`<button data-go="${id}" ${page===id?'aria-current="page"':''}>${I[ic]}<span>${t}</span>${c[id]?`<span class="bd">${c[id]}</span>`:''}</button>`).join('')}
+const head=(t,s,extra='')=>`<div class="top"><div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><div class="sp"></div>${extra}</div>`;
+
+/* ===================== ŠIANDIEN ===================== */
+function vHome(){
+ const arr=RES.filter(r=>same(r.check_in,T0)),dep=RES.filter(r=>same(r.check_out,T0));
+ const cl=API.cleanings(T0,addD(T0,1)),done=cl.filter(c=>c.status==='done').length;
+ const un=API.threads().filter(t=>t.unread),iss=API.issues().filter(i=>i.status!=='Išspręsta'),pr=API.payoutRequests().filter(p=>!p.paidAt);
+ const now=RES.filter(r=>r.check_in<=T0&&r.check_out>T0).length;
+ const k=(n,t,go,hot)=>`<button class="card kpi ${hot?'hot':''}" data-go="${go}"><b>${n}</b><span>${t}</span></button>`;
+ const resRow=(r,kind)=>`<div class="row btn" data-res="${r.id}">${pl(r.platform)}<div class="tx"><div class="t1">${esc(r.guest.name)} · ${LST(r.listing_id).name}</div><div class="t2">${kind==='in'?'Atvyksta ~'+r.arrival+' · '+r.nights+' n. · '+r.guests+' sv.':'Išvyksta iki 11:00'}</div></div><span class="tag ${kind==='in'?'cl':''}">${kind==='in'?'Atvyksta':'Išvyksta'}</span></div>`;
+ return head('Labas vakaras'.replace('vakaras',new Date().getHours()<12?'rytas':new Date().getHours()<18?'dienas':'vakaras'),`${dayName(T0)}, ${fd(T0)} · ${now} iš ${LISTINGS.length} butų užimti`)+
+ `<div class="kpis">${k(arr.length,'Atvyksta šiandien','kalendorius')}${k(dep.length,'Išvyksta šiandien','kalendorius')}${k(done+'/'+cl.length,'Valymai šiandien','valymai',done<cl.length)}${k(un.length,'Neatsakytos žinutės','zinutes',un.length)}${k(iss.length,'Atviros problemos','problemos',iss.some(i=>i.prio==='h'))}${k(eur.format(pr.reduce((s,p)=>s+p.amount,0)),'Laukia išmokėjimo','ismokejimai',pr.length)}</div>
+ <div class="grid3">
+  <div class="card pad"><h2>Svečiai šiandien</h2>${[...dep.map(r=>resRow(r,'out')),...arr.map(r=>resRow(r,'in'))].join('')||'<p class="empty">Šiandien atvykimų ir išvykimų nėra.</p>'}</div>
+  <div class="card pad"><h2>Valymai šiandien</h2>${cl.map(c=>{const r=API.reservation(c.next);return`<div class="row"><div class="tx"><div class="t1">${LST(c.listing_id).name}</div><div class="t2">${esc(c.cleaner)} · ${r?'nauji svečiai ~'+r.arrival:'naujų svečių šiandien nėra'}</div></div>${c.status==='done'?'<span class="tag ok">Išvalyta</span>':`<button class="b sm" data-clean="${c.id}">Išvalyta</button>`}</div>`}).join('')||'<p class="empty">Šiandien valymų nėra.</p>'}</div>
+  <div class="card pad"><h2>Reikia dėmesio</h2>
+   ${un.map(t=>{const r=API.reservation(t.reservation_id),m=t.messages[t.messages.length-1];return`<div class="row btn" data-thread="${t.id}">${pl(t.platform)}<div class="tx"><div class="t1">${esc(r.guest.name)}</div><div class="t2">${esc(m.text)}</div></div><span class="tag warn">Žinutė</span></div>`}).join('')}
+   ${iss.filter(i=>i.prio==='h').map(i=>`<div class="row btn" data-go="problemos"><div class="pl" style="color:var(--bad)">!</div><div class="tx"><div class="t1">${esc(i.title)}</div><div class="t2">${LST(i.listing_id).name}</div></div><span class="tag bad">Skubu</span></div>`).join('')}
+   ${pr.map(p=>`<div class="row btn" data-go="ismokejimai"><div class="pl" style="color:var(--cream)">€</div><div class="tx"><div class="t1">${OWN(p.owner).name}</div><div class="t2">Prašo išmokėti · ${tm(p.requested)}</div></div><span class="amt">${eur.format(p.amount)}</span></div>`).join('')}
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card pad"><h2>Artimiausios 3 dienos</h2>${[1,2,3].map(n=>{const d=addD(T0,n),a=RES.filter(r=>same(r.check_in,d)).length,o=RES.filter(r=>same(r.check_out,d)).length;return`<div class="row"><div class="tx"><div class="t1">${dayName(d)}, ${fd(d)}</div><div class="t2">${a} atvyksta · ${o} išvyksta</div></div><span class="tag">${o} valym.</span></div>`}).join('')}</div>
+  <div class="card pad"><h2>Ką neseniai padarė Claude</h2>${API.log().filter(l=>l.who==='claude').slice(0,4).map(l=>`<div class="row"><div class="tx"><div class="t1">${esc(l.t)}</div><div class="t2">${esc(l.sub)} · ${tm(l.at)}</div></div></div>`).join('')}<button class="b sm" data-go="claude" style="margin-top:8px">Visas žurnalas</button></div>
+ </div>`}
+
+/* ===================== KALENDORIUS ===================== */
+let calOff=0;
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+function weekBlock(ws){
+ const days=[...Array(7)].map((_,i)=>addD(ws,i)),we=addD(ws,7);
+ const cls=API.cleanings(ws,we);
+ let h=`<div class="wkh"></div>`+days.map(d=>`<div class="wkh ${same(d,T0)?'today':''}">${WDL[d.getDay()].slice(0,1).toUpperCase()+WDL[d.getDay()].slice(1)}<b>${MONG[d.getMonth()].slice(0,3)}. ${d.getDate()}</b></div>`).join('');
+ LISTINGS.forEach((l,li)=>{const z=li%2?'z1':'z0';
+  h+=`<div class="wkn ${z}" data-row="${l.id}">${l.name}<span>${l.city}</span></div>`;
+  days.forEach(d=>{
+   const rs=API.reservations(addD(ws,-1),addD(we,1)).filter(r=>r.listing_id===l.id);
+   const out=rs.find(r=>same(r.check_out,d)),inn=rs.find(r=>same(r.check_in,d)),stay=rs.find(r=>r.check_in<d&&r.check_out>d);
+   const c=cls.find(x=>x.listing_id===l.id&&same(x.date,d));
+   let it='';
+   if(out)it+=`<button class="ev out ${out.platform}" data-res="${out.id}"><span class="ei">↗</span><span><b>Išvyksta</b> ${esc(out.guest.name)}<i>iki 11:00</i></span></button>`;
+   if(c)it+=`<div class="ev cln ${c.status==='done'?'done':''}"><span class="ei">${c.status==='done'?'✓':'•'}</span><span><b>${c.status==='done'?'Išvalyta':'Valymas'}</b> ${esc(c.cleaner)}<i>11:00–15:00</i></span></div>`;
+   if(inn)it+=`<button class="ev in ${inn.platform}" data-res="${inn.id}"><span class="ei">↘</span><span><b>Atvyksta</b> ${esc(inn.guest.name)}<i>~${inn.arrival} · ${inn.nights} n. · ${PLAB[inn.platform]}</i></span></button>`;
+   if(!out&&!inn&&stay)it+=`<button class="ev stay ${stay.platform}" data-res="${stay.id}"><span>Gyvena ${esc(stay.guest.name)}</span></button>`;
+   h+=`<div class="wkc ${z} ${same(d,T0)?'today':''} ${d<T0?'past':''} ${!it?'free':''}" data-row="${l.id}"><span class="rl2">${l.name}</span>${it||'<span class="fr">Laisva</span>'}</div>`});
+ });
+ const a=days[0],z=days[6];
+ return `<div class="card pad wk"><h2>${fd(a)} – ${fd(z)}${same(monday(T0),ws)?' <span class="tag cl">Ši savaitė</span>':''}</h2><div class="wkg">${h}</div></div>`}
+function vCal(){
+ const ws=addD(monday(T0),calOff*7);
+ return head('Kalendorius','Kiekvieną dieną: kas išvyksta, kada valymas ir kas atvyksta',`<button class="b" data-cal="-1">‹ Ankstesnė</button><button class="b" data-cal="0">Ši savaitė</button><button class="b" data-cal="1">Kita ›</button>`)+
+ weekBlock(ws)+weekBlock(addD(ws,7))+
+ `<div class="legend"><span><i style="background:var(--air)"></i>Airbnb</span><span><i style="background:var(--bk)"></i>Booking</span><span><i style="background:var(--vr)"></i>Vrbo</span><span><i style="background:var(--cream)"></i>Valymas</span><span><i style="background:var(--ok)"></i>Išvalyta</span></div>`}
+
+/* ===================== VALYMAI ===================== */
+function vClean(){
+ const days=[...Array(8)].map((_,i)=>addD(T0,i-1));
+ return head('Valymai','Valymas po kiekvieno išvykimo, 11:00–15:00 langas')+days.map(d=>{
+  const cs=API.cleanings(d,addD(d,1));if(!cs.length)return'';
+  return `<div class="day"><h3>${dayName(d)} · ${fd(d)} · ${cs.length}</h3>${cs.map(c=>{const nx=API.reservation(c.next),af=API.reservation(c.after),l=LST(c.listing_id),done=c.status==='done';
+   return`<div class="card clean ${done?'done':''}"><div><div class="t1"><b>${l.name}</b></div><div class="t2">${l.city} · išvyksta ${esc(af.guest.name)} iki 11:00 · spynelės kodas ${l.code}</div></div>
+   <div><div class="t2">Nauji svečiai</div>${nx?`<b>${same(nx.check_in,d)?'Tą pačią dieną ~'+nx.arrival:fd(nx.check_in)}</b>`:'<span class="t2">Kol kas nėra</span>'}${nx&&same(nx.check_in,d)?' <span class="tag warn">Skubu</span>':''}</div>
+   <div><div class="t2">Valo</div><select data-who="${c.id}" ${done?'disabled':''}>${CLEANERS.map(w=>`<option ${w===c.cleaner?'selected':''}>${w}</option>`).join('')}</select></div>
+   <div>${done?`<span class="tag ok">Išvalyta</span>${ST.cleanDone[c.id]?` <button class="b sm" data-unclean="${c.id}">Atšaukti</button>`:''}`:`<button class="b pri sm" data-clean="${c.id}">Pažymėti išvalyta</button>`}</div></div>`}).join('')}</div>`}).join('')}
+
+/* ===================== ŽINUTĖS ===================== */
+let thSel=null,thF='all';
+const SUG={
+ 'anksčiau':'Sveiki! Ankstyvą įsiregistravimą 12:00 galime pasiūlyti, nes prieš jus butas laisvas. Kodą atsiųsime 11:30.',
+ 'hot water':'Hi! So sorry about that. Please check that the boiler switch in the bathroom cabinet is on. Our technician is on the way and will be there within 1 hour.',
+ 'įkroviklį':'Sveiki! Radome jūsų įkroviklį. Galime išsiųsti paštomatu, siuntimas kainuoja 3,50 €. Atsiųskite norimo paštomato adresą.',
+ 'dog':'Hi! Unfortunately pets are not allowed in this apartment. Thank you for understanding!'};
+const earlyOk=r=>{const prev=RES.filter(x=>x.listing_id===r.listing_id&&x.check_out<=r.check_in&&x.id!==r.id).sort((a,b)=>b.check_out-a.check_out)[0];return!(prev&&same(prev.check_out,r.check_in))};
+const suggest=t=>{const last=t.messages.filter(m=>m.from==='guest').pop();if(!last)return'';
+ if(last.text.toLowerCase().includes('anksčiau'))return earlyOk(API.reservation(t.reservation_id))?SUG['anksčiau']:'Sveiki! Tą dieną prieš jus išvyksta kiti svečiai, o po jų vyksta valymas. Anksčiausiai galime pasiūlyti 13:00. Jei valymas baigsis anksčiau, iškart parašysime!';const k=Object.keys(SUG).find(k=>last.text.toLowerCase().includes(k));return k?SUG[k]:'Sveiki! Ačiū už žinutę, tuoj patikslinsime ir atsakysime.'};
+const TOPICS=[
+ ['early',['anksčiau','earlier','early']],
+ ['late',['late','vėlai','vėliau','23:00']],
+ ['parking',['parking','parkav','automobil']],
+ ['pets',['dog','šun','pet','kat']],
+ ['amen',['džiovintuv','lygintuv','hair','iron']],
+ ['boiler',['hot water','karšt','vanduo']],
+ ['lost',['palikau','forgot','įkroviklį']],
+ ['keys',['raktus','kada galime atvykti','check-in']]];
+const topicOf=t=>{const gm=t.messages.filter(m=>m.from==='guest').reverse();for(const m of gm){const x=m.text.toLowerCase();const f=TOPICS.find(([k,w])=>w.some(z=>x.includes(z)));if(f)return f[0]}return null};
+function insight(t,r){
+ const k=topicOf(t),l=LST(r.listing_id),I=INFO[l.id]||{};
+ if(!k)return'';
+ if(k==='early')return earlyOk(r)?`<div class="vd ok"><b>Ankstyvas atvykimas galimas.</b> Prieš šį svečią butas laisvas, valymas atliekamas iš anksto. Galima ir 12:00.</div>`:`<div class="vd warn"><b>Ankstyvas atvykimas sudėtingas.</b> Tą pačią dieną išvyksta ankstesnis svečias, valymas 11:00–15:00. Anksčiausiai ~13:00, jei valytoja spės.</div>`;
+ const box=(title,body,cls)=>`<div class="vd ${cls||'info'}"><b>${title}</b> ${esc(body)}</div>`;
+ if(k==='late')return box('Vėlyvas atvykimas: galima.',I.late);
+ if(k==='parking')return box('Parkavimas:',I.parking);
+ if(k==='pets')return box('Gyvūnai:',I.pets,/Negalima/.test(I.pets)?'warn':'ok');
+ if(k==='amen')return box('Bute yra:',I.amen);
+ if(k==='boiler')return box('Karštas vanduo:',I.boiler+'. Jei nepadeda, siųsti meistrą.','warn');
+ if(k==='lost'){const c=RES.filter(x=>x.listing_id===l.id&&x.check_in>=r.check_out).sort((a,b)=>a.check_in-b.check_in)[0];return box('Pamiršti daiktai:',`Paprašyti valytojos (${l.cleaner}) patikrinti per kitą valymą${c?' '+fd(c.check_in):'.'} Siuntimas paštomatu ~3,50 € svečio sąskaita.`)}
+ if(k==='keys')return box('Įsiregistravimas:',`${I.late}. Kodas siunčiamas atvykimo dieną 12:00.`);
+ return'';
+}
+function stayTL(r,t){
+ const l=LST(r.listing_id),d0=addD(r.check_in,-1),d1=r.check_in,d2=addD(r.check_in,1);
+ const prev=RES.filter(x=>x.listing_id===l.id&&x.check_out<=r.check_in&&x.id!==r.id).sort((a,b)=>b.check_out-a.check_out)[0];
+ const c=prev?API.cleanings(prev.check_out,addD(prev.check_out,1)).find(x=>x.listing_id===l.id):null;
+ const ev=[];
+ if(prev)ev.push({d:prev.check_out,t:'iki 11:00',x:`Išvyksta ${esc(prev.guest.name)}`,k:'out'});
+ if(c)ev.push({d:c.date,t:'11:00–15:00',x:`${c.status==='done'?'Išvalyta':'Valymas'} · ${esc(c.cleaner)}`,k:c.status==='done'?'done':'cln'});
+ ev.push({d:r.check_in,t:'~'+r.arrival,x:`Atvyksta ${esc(r.guest.name)}`,k:'in'});
+ ev.push({d:r.check_out,t:'iki 11:00',x:`Išvyksta ${esc(r.guest.name)}`,k:'out2'});
+ const sameDay=prev&&same(prev.check_out,r.check_in);
+ const free=prev?Math.round((r.check_in-prev.check_out)/DAY):99;
+ const verdict=sameDay?`<div class="vd warn"><b>Ankstyvas atvykimas sudėtingas.</b> Tą pačią dieną išvyksta ankstesnis svečias, valymas 11:00–15:00. Anksčiausiai ~13:00, jei valytoja spės.</div>`
+  :`<div class="vd ok"><b>Ankstyvas atvykimas galimas.</b> Butas laisvas nuo ${prev?fd(prev.check_out):'anksčiau'}${c?', valymas '+(c.status==='done'?'jau atliktas':'bus '+fd(c.date)):''}.${free>1?' Galima ir 12:00 ar anksčiau.':''}</div>`;
+ return `<div class="stl"><h3>Būsto laikas</h3><p class="t2">${l.name}</p>${t?insight(t,r):''}
+ <div class="tlx">${ev.sort((a,b)=>a.d-b.d).map(e=>`<div class="tx2 ${e.k}"><span class="dd">${dayName(e.d)}<br><b>${fd(e.d)}</b></span><span class="dt"></span><span class="xx"><b>${e.x}</b><i>${e.t}</i></span></div>`).join('')}</div>
+ <div class="kv" style="grid-template-columns:110px 1fr;font-size:13px"><span>Spynelės kodas</span><b>${l.code}</b><span>Svečių</span><b>${r.guests}</b><span>Naktys</span><b>${r.nights}</b></div></div>`}
+function vMsg(){
+ const ts=API.threads().filter(t=>thF==='all'||(thF==='un'?t.unread:t.platform===thF)).sort((a,b)=>(b.unread-a.unread)||(b.messages[b.messages.length-1].at-a.messages[a.messages.length-1].at));
+ if(!thSel||!API.threads().some(t=>t.id===thSel))thSel=(ts[0]||{}).id;
+ const t=API.threads().find(x=>x.id===thSel),r=t&&API.reservation(t.reservation_id);
+ return head('Žinutės','Visi pokalbiai iš Airbnb, Booking ir Vrbo vienoje vietoje. Į paprastus klausimus Claude atsako pats.')+
+ `<div class="card inbox"><div class="thl"><div class="f">${[['all','Visi'],['un','Neatsakyti'],['Airbnb','Airbnb'],['Booking','Booking'],['Vrbo','Vrbo']].map(([k,v])=>`<button class="chip" data-thf="${k}" aria-pressed="${thF===k}">${v}</button>`).join('')}</div>
+ ${ts.map(x=>{const rr=API.reservation(x.reservation_id),m=x.messages[x.messages.length-1];return`<button class="th" data-thread="${x.id}" aria-current="${x.id===thSel}">${pl(x.platform)}<div class="tx"><div class="t1">${x.unread?'<span class="ud"></span>':''}${esc(rr.guest.name)}<span class="tm">${tm(m.at)}</span></div><div class="t2">${LST(rr.listing_id).name} · ${m.from==='claude'?'Claude: ':m.from==='host'?'Jūs: ':''}${esc(m.text)}</div></div></button>`}).join('')||'<p class="empty" style="padding:14px">Pokalbių nėra.</p>'}</div>
+ <div class="conv">${t?`<div class="cvg"><div class="cvm"><div class="ch">${pl(t.platform)}<div class="tx"><b>${esc(r.guest.name)}</b><div class="t2">${LST(r.listing_id).name} · ${fd(r.check_in)} – ${fd(r.check_out)} · ${r.guests} sv. · per ${r.platform}</div></div><button class="b sm" data-res="${r.id}">Užsakymas</button><button class="b sm" data-mkissue="${t.id}" ${t.issue?'disabled':''}>${t.issue?'Problema pažymėta':'Pažymėti problemą'}</button></div>
+ <div class="msgs" id="msgs">${t.messages.map(m=>`<div class="m ${m.from}"><div class="w">${m.from==='guest'?esc(r.guest.name):m.from==='claude'?'Claude · automatiškai':'Jūs'} · ${tm(m.at)}</div>${esc(m.text)}</div>`).join('')}</div>
+ <div class="cmp">${t.unread?`<div class="sug"><b>Claude siūlo:</b> ${esc(suggest(t))}</div>`:''}<textarea id="reply" placeholder="Rašykite atsakymą svečiui…"></textarea><div class="acts">${t.unread?'<button class="b sm" data-usesug>Naudoti pasiūlymą</button>':''}<span class="sp"></span><span class="t2" style="color:var(--dim);font-size:12px">Bus išsiųsta per ${t.platform}</span><button class="b pri" data-send>Siųsti</button></div></div></div>${stayTL(r,t)}</div>`:'<p class="empty pad">Pasirinkite pokalbį.</p>'}</div></div>`}
+
+/* ===================== PROBLEMOS ===================== */
+const PRIO={h:'Skubu',m:'Vidutinė',l:'Neskubu'};const STS=['Nauja','Vykdoma','Išspręsta'];
+function vIss(){
+ const is=API.issues().slice().sort((a,b)=>(a.status==='Išspręsta')-(b.status==='Išspręsta')||'hml'.indexOf(a.prio)-'hml'.indexOf(b.prio));
+ return head('Problemos','Gedimai, pastabos ir užduotys butuose',`<button class="b pri" data-newissue>+ Nauja problema</button>`)+
+ `<div class="card pad"><table class="tbl"><thead><tr><th>Problema</th><th>Būstas</th><th>Svarba</th><th>Pranešė</th><th>Pastaba</th><th>Būsena</th></tr></thead><tbody>
+ ${is.map(i=>`<tr><td><b>${esc(i.title)}</b><div class="t2">${tm(i.at)}</div></td><td>${LST(i.listing_id).name}</td><td><b class="pri-${i.prio}">${PRIO[i.prio]}</b></td><td>${esc(i.from)}</td><td class="t2" style="max-width:260px">${esc(i.note||'')}</td><td><select data-ist="${i.id}">${STS.map(s=>`<option ${s===i.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}
+ </tbody></table></div>`}
+
+/* ===================== IŠMOKĖJIMAI ===================== */
+function vPay(){
+ const ps=API.payoutRequests(),open=ps.filter(p=>!p.paidAt),done=ps.filter(p=>p.paidAt).sort((a,b)=>b.paidAt-a.paidAt);
+ const row=p=>{const o=OWN(p.owner);return`<tr><td><b>${o.name}</b><div class="t2">${o.phone}</div></td><td class="amt" style="font-size:16px">${eur.format(p.amount)}</td><td>${o.bank}<div class="iban">${o.iban}</div></td><td>${tm(p.requested)}</td><td>${p.paidAt?`<span class="tag ok">Išmokėta ${same(new Date(p.paidAt),T0)?tm(p.paidAt):fd(new Date(p.paidAt))}</span>`:`<button class="b sm" data-copy="${o.iban}">Kopijuoti IBAN</button> <button class="b pri sm" data-paid="${p.id}">Pažymėti išmokėta</button>`}</td></tr>`};
+ return head('Išmokėjimai','Savininkų užklausos. Pervedate per banką, tada pažymite čia, ir savininkas mato „Išmokėta“.')+
+ `<div class="card pad" style="margin-bottom:14px"><h2>Laukia (${open.length})</h2>${open.length?`<table class="tbl"><thead><tr><th>Savininkas</th><th>Suma</th><th>Sąskaita</th><th>Pateikta</th><th></th></tr></thead><tbody>${open.map(row).join('')}</tbody></table>`:'<p class="empty">Visos užklausos įvykdytos.</p>'}</div>
+ <div class="card pad"><h2>Istorija</h2><table class="tbl"><thead><tr><th>Savininkas</th><th>Suma</th><th>Sąskaita</th><th>Pateikta</th><th></th></tr></thead><tbody>${done.map(row).join('')}</tbody></table></div>`}
+
+/* ===================== SAVININKAI ===================== */
+function vOwn(){
+ return head('Savininkai',`${OWNERS.length} savininkai · ${LISTINGS.length} butai`)+
+ `<div class="card pad"><table class="tbl"><thead><tr><th>Savininkas</th><th>Butai</th><th>Galima išmokėti</th><th>Telefonas</th><th>Sąskaita</th></tr></thead><tbody>
+ ${OWNERS.map(o=>{const ls=LISTINGS.filter(l=>l.owner===o.id);const req=API.payoutRequests().filter(p=>p.owner===o.id&&!p.paidAt).reduce((s,p)=>s+p.amount,0);
+ return`<tr><td><b>${o.name}</b></td><td>${ls.map(l=>l.name).join(', ')}</td><td class="amt">${eur.format(BAL[o.id])}${req?` <span class="tag warn">prašo ${eur.format(req)}</span>`:''}</td><td>${o.phone}</td><td>${o.bank}<div class="iban">${o.iban}</div></td></tr>`}).join('')}
+ </tbody></table></div>`}
+
+/* ===================== CLAUDE ŽURNALAS ===================== */
+function vLog(){
+ return head('Claude žurnalas','Ką Claude padarė automatiškai ir ką pažymėjote jūs')+
+ `<div class="card pad"><div class="log">${API.log().map(l=>`<div class="le ${l.who==='you'?'you':''}"><b>${esc(l.t)}</b><div class="t2">${l.who==='you'?'Jūs':'Claude'} · ${esc(l.sub)} · ${tm(l.at)}</div></div>`).join('')}</div></div>`}
+
+/* ===================== UŽSAKYMO LANGAS ===================== */
+const drawer=h=>{$('#drawer').innerHTML=`<button class="x" data-act="close" aria-label="Uždaryti">✕</button>`+h;document.body.classList.add('open')};
+const closeD=()=>document.body.classList.remove('open');
+function resDrawer(id){const r=API.reservation(id),l=LST(r.listing_id),t=API.threads().find(x=>x.reservation_id===id);
+ drawer(`<h2 style="margin-top:4px">${esc(r.guest.name)}</h2><p style="color:var(--mute);margin:0">${l.name} · per ${r.platform}</p>
+ <div class="kv"><span>Atvyksta</span><b>${fd(r.check_in)}, ~${r.arrival}</b><span>Išvyksta</span><b>${fd(r.check_out)}, iki 11:00</b><span>Naktys</span><b>${r.nights}</b><span>Svečių</span><b>${r.guests}</b><span>Pervedama savininkui</span><b>${eur.format(r.payout)}</b><span>Užsakymo nr.</span><b>${r.id}</b><span>Spynelės kodas</span><b>${l.code}</b><span>Savininkas</span><b>${OWN(l.owner).name}</b></div>
+ ${t?`<button class="b pri" data-thread="${t.id}">Atidaryti pokalbį</button>`:'<p class="empty">Pokalbio su šiuo svečiu dar nėra.</p>'}`)}
+function issueDrawer(pre){drawer(`<h2 style="margin-top:4px">Nauja problema</h2><form id="isf">
+ <div class="fld"><label>Kas atsitiko</label><input name="title" required value="${esc(pre?pre.title:'')}"></div>
+ <div class="fld"><label>Būstas</label><select name="listing">${LISTINGS.map(l=>`<option value="${l.id}" ${pre&&pre.listing===l.id?'selected':''}>${l.name}</option>`).join('')}</select></div>
+ <div class="fld"><label>Svarba</label><select name="prio"><option value="h">Skubu</option><option value="m" selected>Vidutinė</option><option value="l">Neskubu</option></select></div>
+ <div class="fld"><label>Pranešė</label><input name="from" value="${esc(pre?pre.from:'Jūs')}"></div>
+ <div class="fld"><label>Pastaba</label><textarea name="note" rows="3">${esc(pre?pre.note:'')}</textarea></div>
+ <button class="b pri" type="submit">Išsaugoti</button></form>`);
+ $('#isf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const x={id:'I'+Date.now(),title:f.get('title'),listing_id:f.get('listing'),prio:f.get('prio'),from:f.get('from'),note:f.get('note'),status:'Nauja',at:Date.now()};
+  API.addIssue(x);if(pre&&pre.thread){API.threads().find(t=>t.id===pre.thread).issue=true;persist()}API.addLog('Pridėjo problemą: '+x.title,LST(x.listing_id).name);closeD();toast('Problema pridėta');go('problemos')})}
+
+/* ===================== MARŠRUTAS IR ĮVYKIAI ===================== */
+const V={siandien:vHome,kalendorius:vCal,valymai:vClean,zinutes:vMsg,problemos:vIss,ismokejimai:vPay,savininkai:vOwn,claude:vLog};
+function render(){renderNav();$('#main').innerHTML=V[page]();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+function go(p){page=p;if(location.hash.slice(1)!==p)history.replaceState(null,'','#'+p);closeD();render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(V[p]&&p!==page){page=p;render()}});
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-res],[data-thread],[data-clean],[data-unclean],[data-cal],[data-thf],[data-send],[data-usesug],[data-mkissue],[data-newissue],[data-paid],[data-copy],[data-act]');if(!el)return;const d=el.dataset;
+ if(d.go)go(d.go);
+ else if(d.res)resDrawer(d.res);
+ else if(d.thread){thSel=d.thread;if(page!=='zinutes')go('zinutes');else{closeD();render()}}
+ else if(d.clean){const c=CLEANS.find(x=>x.id===d.clean);API.markCleaned(d.clean,true);API.addLog('Pažymėjo valymą atliktu',LST(c.listing_id).name);toast('Pažymėta: išvalyta');render()}
+ else if(d.unclean){API.markCleaned(d.unclean,false);toast('Atšaukta');render()}
+ else if(d.cal){calOff=d.cal==='0'?0:calOff+ +d.cal;render()}
+ else if(d.thf){thF=d.thf;thSel=null;render()}
+ else if('usesug' in d){const t=API.threads().find(x=>x.id===thSel);$('#reply').value=suggest(t);$('#reply').focus()}
+ else if('send' in d){const v=$('#reply').value.trim();if(!v){$('#reply').focus();return}const t=API.threads().find(x=>x.id===thSel),r=API.reservation(t.reservation_id);API.sendMessage(thSel,v);API.addLog('Atsakė svečiui '+r.guest.name,LST(r.listing_id).name+' · '+t.platform);toast('Išsiųsta per '+t.platform);render()}
+ else if(d.mkissue){const t=API.threads().find(x=>x.id===d.mkissue),r=API.reservation(t.reservation_id),m=t.messages.filter(x=>x.from==='guest').pop();issueDrawer({title:'',listing:r.listing_id,from:'Svečias '+r.guest.name,note:m?m.text:'',thread:t.id})}
+ else if('newissue' in d)issueDrawer();
+ else if(d.paid){const p=API.payoutRequests().find(x=>x.id===d.paid),o=OWN(p.owner);if(!confirm(`Ar pervedėte ${eur.format(p.amount)} į ${o.iban} (${o.name})?`))return;API.markPaid(d.paid);API.addLog(`Pažymėjo išmokėjimą ${eur.format(p.amount)}`,o.name+' · '+o.bank);toast('Pažymėta: išmokėta');render()}
+ else if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>toast('IBAN nukopijuotas'),()=>toast(d.copy));}
+ else if(d.act==='close')closeD()});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.who){API.assignCleaner(el.dataset.who,el.value);const c=CLEANS.find(x=>x.id===el.dataset.who);API.addLog('Paskyrė valytoją '+el.value,LST(c.listing_id).name+' · '+fd(c.date));toast('Valo '+el.value);renderNav()}
+ else if(el.dataset.ist){API.setIssue(el.dataset.ist,'status',el.value);const i=API.issues().find(x=>x.id===el.dataset.ist);API.addLog(`Problema „${i.title}“: ${el.value}`,LST(i.listing_id).name);toast(el.value);render()}});
+document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-row]');const r=c&&c.dataset.row;if(r===document.body.dataset.hr)return;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));document.body.dataset.hr=r||'';if(r)c.closest('.wkg').querySelectorAll(`[data-row="${r}"]`).forEach(x=>x.classList.add('hl'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.id==='reply')$('[data-send]').click()});
+render();
+}
+</script>
+<a href="index.html" style="position:fixed;right:18px;bottom:14px;z-index:50;color:#8a8580;font:600 13px system-ui,sans-serif;text-decoration:none">← keyo.lt</a>
+</body>
+</html>
