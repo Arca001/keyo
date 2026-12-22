@@ -1257,5 +1257,94 @@ route();
 }
 </script>
 <a href="index.html" id="backsite" style="position:fixed;top:20px;left:24px;z-index:5;color:#a59d93;text-decoration:none;font:600 15px Onest,system-ui,sans-serif">← keyo.lt</a><style>@media(max-width:699px){#backsite{display:none}}</style>
+<!-- keyo-polish -->
+<style>
+/* ===== Keyo išbaigtumas: judesiai ir smulkmenos ===== */
+@keyframes kpShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+.kp-shake{animation:kpShake .45s cubic-bezier(.36,.07,.19,.97) both}
+.kp-tilt{transition:transform .12s ease-out;will-change:transform}
+@keyframes kpToastIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.96)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes kpToastOut{to{opacity:0;transform:translateX(-50%) translateY(10px) scale(.97)}}
+.kp-in{animation:kpToastIn .28s cubic-bezier(.2,.9,.25,1.2) both}
+.kp-out{animation:kpToastOut .2s ease-in both}
+/* 11. Matomas fokusas naudojant klaviatūrą */
+:focus-visible{outline:2px solid #e8dac6!important;outline-offset:3px!important;border-radius:10px}
+/* 17. Kabančios kabutės, 13. lygūs skaičiai */
+html{hanging-punctuation:first allow-end}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Programėlė */
+.kp-pop{animation:kpPop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes kpPop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.kp-ckp{stroke-dasharray:40;stroke-dashoffset:40;animation:kpDraw .45s .18s ease-out forwards}
+@keyframes kpDraw{to{stroke-dashoffset:0}}
+.kp-busy{opacity:.92}
+.kp-spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block;margin-right:8px;vertical-align:-3px;animation:kpRot .7s linear infinite}
+@keyframes kpRot{to{transform:rotate(360deg)}}
+.kp-swap{display:inline-block;animation:kpSwap .22s ease-out both}
+@keyframes kpSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 1. Kortelės blizgesys pagal pelę */
+html:root[data-pal=n] .hero.kp-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,240,220,.09),transparent 60%)}
+/* 20. Varnelės valytojos sąraše */
+.chk input{-webkit-appearance:none;appearance:none;width:24px!important;height:24px!important;border-radius:8px;border:1.5px solid rgba(232,218,198,.45);background:rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.chk input::after{content:"";width:11px;height:6px;border:2.5px solid #1a1512;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .22s cubic-bezier(.2,1.5,.4,1)}
+.chk input:checked{background:#e8dac6;border-color:#e8dac6}
+.chk input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.chk input:active{transform:scale(.9)}
+.chk input:disabled{opacity:.5}
+.chk span{transition:color .25s}
+/* 13. Jokio smulkaus teksto */
+.ccd .cv{font-size:11.5px!important}
+.avo .chip span{font-size:12px!important;opacity:.8!important}
+/* 16. Šešėliai su fono atspalviu */
+html:root[data-pal=n] body :is(.card,.item,.stat,.prop,.taskc,.money.mb,.wprev,.wsteps li){box-shadow:0 14px 34px rgba(22,12,4,.42),inset 0 1px 0 rgba(255,255,255,.1)!important}
+/* 5. Mygtukai vienoje eilutėje */
+.btn{white-space:nowrap}
+</style>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=new Intl.NumberFormat('lt-LT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const ease=p=>1-Math.pow(1-p,3);
+/* 2. Skaičių atsiradimas */
+function countUp(el,from){const txt=el.textContent.trim();const m=txt.match(/^(−|-)?\s?([\d\s\u00a0\u202f]+)\s?€$/);if(!m)return;const to=+m[2].replace(/\D/g,'');if(RM||to<10)return;const sign=m[1]||'';from=from==null?0:from;const t0=performance.now(),d=Math.min(1100,500+to/20);el.style.fontVariantNumeric='tabular-nums';el.dataset.cuRun=1;
+ const step=t=>{if(el.dataset.cuRun!=='1')return;const p=Math.min(1,(t-t0)/d);el.textContent=sign+fmt.format(Math.round(from+(to-from)*ease(p)));if(p<1)requestAnimationFrame(step);else{el.textContent=txt;el.style.fontVariantNumeric='';delete el.dataset.cuRun}};requestAnimationFrame(step)}
+window.kpCountUp=countUp;
+/* 4. Konfeti (vienos spalvų giminės: kreminė, smėlio, auksinė) */
+function confetti(x,y){if(RM)return;const c=document.createElement('canvas'),W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';document.body.appendChild(c);const g=c.getContext('2d');g.scale(dpr,dpr);
+ const C=['#f3e9da','#e8dac6','#c9a57a','#b08d63','#fff7ea'];const P=Array.from({length:70},()=>{const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,v=6+Math.random()*7;return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:5+Math.random()*5,h:3+Math.random()*4,c:C[Math.random()*C.length|0]}});
+ const t0=performance.now();const f=t=>{const k=(t-t0)/1400;g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=Math.max(0,1-k);g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});if(k<1)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+window.kpConfetti=confetti;
+/* 10. Klaidos drebėjimas */
+function shake(el){if(!el||RM)return;el.classList.remove('kp-shake');void el.offsetWidth;el.classList.add('kp-shake');setTimeout(()=>el.classList.remove('kp-shake'),500)}
+window.kpShake=shake;
+document.addEventListener('invalid',e=>shake(e.target),true);
+/* 1. 3D pakreipimas */
+function tilt(sel){const max=6;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const el=e.target.closest&&e.target.closest(sel);document.querySelectorAll('.kp-tilt').forEach(x=>{if(x!==el){x.classList.remove('kp-tilt');x.style.transform=''}});if(!el)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.classList.add('kp-tilt');el.style.transform=`perspective(900px) rotateX(${(-py*max).toFixed(2)}deg) rotateY(${(px*max).toFixed(2)}deg)`;el.style.setProperty('--gx',(px+.5)*100+'%');el.style.setProperty('--gy',(py+.5)*100+'%')},{passive:true});
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||RM)return;const el=e.target.closest&&e.target.closest(sel);if(!el)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.classList.add('kp-tilt');el.style.transform=`perspective(900px) rotateX(${(-py*4).toFixed(2)}deg) rotateY(${(px*4).toFixed(2)}deg) scale(.99)`},{passive:true});
+ const rel=()=>document.querySelectorAll('.kp-tilt').forEach(x=>{x.classList.remove('kp-tilt');x.style.transform=''});document.addEventListener('pointerup',rel);document.addEventListener('pointercancel',rel);document.addEventListener('pointerleave',rel)}
+window.kpTilt=tilt;
+/* 17. Pranešimas: įvažiuoja ir išvažiuoja */
+function toastAnim(el){if(!el)return;let busy=false;new MutationObserver(()=>{if(busy)return;if(el.hidden&&!el.classList.contains('kp-out')&&el.dataset.kpShown){busy=true;el.hidden=false;el.classList.add('kp-out');setTimeout(()=>{el.classList.remove('kp-out');el.hidden=true;delete el.dataset.kpShown;busy=false},220)}else if(!el.hidden){el.dataset.kpShown=1;el.classList.remove('kp-in');void el.offsetWidth;el.classList.add('kp-in')}}).observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true})}
+window.kpToast=toastAnim;
+})();
+
+(()=>{const $=s=>document.querySelector(s);
+kpTilt('.hero');kpToast($('#toast'));
+let lastH=null;const SEL='.hero .big,.own2 b,.cstat .big,.chero .big';
+const onView=()=>{const h=location.hash+'|'+(document.querySelector('#view')||{}).childElementCount;if(location.hash===lastH)return;lastH=location.hash;document.querySelectorAll(SEL).forEach((el,i)=>setTimeout(()=>kpCountUp(el),i*90))};
+const v=$('#view');if(v){new MutationObserver(onView).observe(v,{childList:true});setTimeout(onView,60)}
+/* 7. Sėkmės varnelė + 4. konfeti */
+const CK='<svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path class="kp-ckp" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;const ck=n.matches&&n.matches('.done .ck')?n:n.querySelector&&n.querySelector('.done .ck');if(ck&&!ck.dataset.kp){ck.dataset.kp=1;ck.innerHTML=CK;ck.classList.add('kp-pop');if(ck.closest('.payx'))setTimeout(()=>{const r=ck.getBoundingClientRect();kpConfetti(r.left+r.width/2,r.top+r.height/2)},260)}
+ const er=[n,...(n.querySelectorAll?n.querySelectorAll('[id$="_e"]'):[])];}
+ for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&/_e$/.test(t.id||'')&&t.textContent.trim()){kpShake(t);const f=t.previousElementSibling;if(f&&/INPUT|SELECT/.test(f.tagName))kpShake(f)}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* 10. Per didelė suma: drebėjimas */
+document.addEventListener('click',e=>{if(!e.target.closest('#keys,#pall'))return;const pv=$('#pv');if(!pv)return;const was=pv.classList.contains('bad');setTimeout(()=>{if(!was&&pv.classList.contains('bad'))kpShake(pv)},0)},true);
+/* 3. Mygtuko teksto keitimas: Išmokėti → Siunčiama… */
+document.addEventListener('click',e=>{const b=e.target.closest('#pgo');if(!b||b.disabled||b.dataset.kpGo)return;e.preventDefault();e.stopImmediatePropagation();b.dataset.kpGo=1;b.classList.add('kp-busy');b.innerHTML='<span class="kp-spin" aria-hidden="true"></span><span class="kp-swap">Siunčiama…</span>';document.querySelectorAll('#keys button,#pall').forEach(x=>x.disabled=true);setTimeout(()=>{b.click()},750)},true);
+})();
+
+</script>
+<!-- /keyo-polish -->
 </body>
 </html>

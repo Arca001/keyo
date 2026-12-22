@@ -711,6 +711,57 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key===
 render();
 }
 </script>
+<!-- keyo-polish -->
+<style>
+/* ===== Keyo išbaigtumas: judesiai ir smulkmenos ===== */
+@keyframes kpShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+.kp-shake{animation:kpShake .45s cubic-bezier(.36,.07,.19,.97) both}
+.kp-tilt{transition:transform .12s ease-out;will-change:transform}
+@keyframes kpToastIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.96)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes kpToastOut{to{opacity:0;transform:translateX(-50%) translateY(10px) scale(.97)}}
+.kp-in{animation:kpToastIn .28s cubic-bezier(.2,.9,.25,1.2) both}
+.kp-out{animation:kpToastOut .2s ease-in both}
+/* 11. Matomas fokusas naudojant klaviatūrą */
+:focus-visible{outline:2px solid #e8dac6!important;outline-offset:3px!important;border-radius:10px}
+/* 17. Kabančios kabutės, 13. lygūs skaičiai */
+html{hanging-punctuation:first allow-end}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Valdymas: šešėliai su fono atspalviu */
+.card{box-shadow:0 14px 34px rgba(22,12,4,.4),inset 0 1px 0 rgba(255,255,255,.12)!important}
+</style>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=new Intl.NumberFormat('lt-LT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const ease=p=>1-Math.pow(1-p,3);
+/* 2. Skaičių atsiradimas */
+function countUp(el,from){const txt=el.textContent.trim();const m=txt.match(/^(−|-)?\s?([\d\s\u00a0\u202f]+)\s?€$/);if(!m)return;const to=+m[2].replace(/\D/g,'');if(RM||to<10)return;const sign=m[1]||'';from=from==null?0:from;const t0=performance.now(),d=Math.min(1100,500+to/20);el.style.fontVariantNumeric='tabular-nums';el.dataset.cuRun=1;
+ const step=t=>{if(el.dataset.cuRun!=='1')return;const p=Math.min(1,(t-t0)/d);el.textContent=sign+fmt.format(Math.round(from+(to-from)*ease(p)));if(p<1)requestAnimationFrame(step);else{el.textContent=txt;el.style.fontVariantNumeric='';delete el.dataset.cuRun}};requestAnimationFrame(step)}
+window.kpCountUp=countUp;
+/* 4. Konfeti (vienos spalvų giminės: kreminė, smėlio, auksinė) */
+function confetti(x,y){if(RM)return;const c=document.createElement('canvas'),W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';document.body.appendChild(c);const g=c.getContext('2d');g.scale(dpr,dpr);
+ const C=['#f3e9da','#e8dac6','#c9a57a','#b08d63','#fff7ea'];const P=Array.from({length:70},()=>{const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,v=6+Math.random()*7;return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:5+Math.random()*5,h:3+Math.random()*4,c:C[Math.random()*C.length|0]}});
+ const t0=performance.now();const f=t=>{const k=(t-t0)/1400;g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=Math.max(0,1-k);g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});if(k<1)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+window.kpConfetti=confetti;
+/* 10. Klaidos drebėjimas */
+function shake(el){if(!el||RM)return;el.classList.remove('kp-shake');void el.offsetWidth;el.classList.add('kp-shake');setTimeout(()=>el.classList.remove('kp-shake'),500)}
+window.kpShake=shake;
+document.addEventListener('invalid',e=>shake(e.target),true);
+/* 1. 3D pakreipimas */
+function tilt(sel){const max=6;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const el=e.target.closest&&e.target.closest(sel);document.querySelectorAll('.kp-tilt').forEach(x=>{if(x!==el){x.classList.remove('kp-tilt');x.style.transform=''}});if(!el)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.classList.add('kp-tilt');el.style.transform=`perspective(900px) rotateX(${(-py*max).toFixed(2)}deg) rotateY(${(px*max).toFixed(2)}deg)`;el.style.setProperty('--gx',(px+.5)*100+'%');el.style.setProperty('--gy',(py+.5)*100+'%')},{passive:true});
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||RM)return;const el=e.target.closest&&e.target.closest(sel);if(!el)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.classList.add('kp-tilt');el.style.transform=`perspective(900px) rotateX(${(-py*4).toFixed(2)}deg) rotateY(${(px*4).toFixed(2)}deg) scale(.99)`},{passive:true});
+ const rel=()=>document.querySelectorAll('.kp-tilt').forEach(x=>{x.classList.remove('kp-tilt');x.style.transform=''});document.addEventListener('pointerup',rel);document.addEventListener('pointercancel',rel);document.addEventListener('pointerleave',rel)}
+window.kpTilt=tilt;
+/* 17. Pranešimas: įvažiuoja ir išvažiuoja */
+function toastAnim(el){if(!el)return;let busy=false;new MutationObserver(()=>{if(busy)return;if(el.hidden&&!el.classList.contains('kp-out')&&el.dataset.kpShown){busy=true;el.hidden=false;el.classList.add('kp-out');setTimeout(()=>{el.classList.remove('kp-out');el.hidden=true;delete el.dataset.kpShown;busy=false},220)}else if(!el.hidden){el.dataset.kpShown=1;el.classList.remove('kp-in');void el.offsetWidth;el.classList.add('kp-in')}}).observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true})}
+window.kpToast=toastAnim;
+})();
+
+(()=>{let last=null;const run=()=>{const k=location.hash+'|'+(document.querySelector('.chips .on,[data-finp].on')||{}).textContent;if(k===last)return;last=k;document.querySelectorAll('.kpi b,.fl.tot b').forEach((el,i)=>setTimeout(()=>kpCountUp(el),i*60))};
+const v=document.querySelector('#main');if(v){new MutationObserver(run).observe(v,{childList:true});setTimeout(run,60)}})();
+
+</script>
+<!-- /keyo-polish -->
 <a href="index.html" style="position:fixed;right:18px;bottom:14px;z-index:50;color:#8a8580;font:600 13px system-ui,sans-serif;text-decoration:none">← keyo.lt</a>
 </body>
 </html>
