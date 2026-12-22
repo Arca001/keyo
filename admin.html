@@ -727,8 +727,22 @@ render();
 html{hanging-punctuation:first allow-end}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ---- 10 Niche Design Hacks ---- */
+/* 2. Permatomi rėmeliai: kraštas visada šiek tiek šviesesnis už foną po juo */
+:root{--kp-edge:rgba(255,255,255,.09)}
+/* 4. Perėjimai OKLCH erdvėje: be pilko „purvo“ viduryje */
+@supports (background:linear-gradient(in oklch,red,blue)){.kp-ok{background-image:linear-gradient(in oklch 90deg,var(--a),var(--b))}}
+/* 6. Užmaskuoti kraštai slenkančiose eilutėse */
+.chips,.days,.wk,.tl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent)}
+/* 7. Ikonos keičiasi su suliejimu */
+@keyframes kpIconIn{from{opacity:0;filter:blur(4px);transform:scale(.7)}to{opacity:1;filter:none;transform:none}}
+.kp-icon-in{animation:kpIconIn .28s cubic-bezier(.2,.8,.2,1) both}
 /* Valdymas: šešėliai su fono atspalviu */
 .card{box-shadow:0 14px 34px rgba(22,12,4,.4),inset 0 1px 0 rgba(255,255,255,.12)!important}
+/* 9. Dinaminis aukštis, 2. permatomi rėmeliai, 8. gylis */
+@supports (height:100dvh){.app{min-height:100dvh}aside{height:100dvh}.inbox{height:calc(100dvh - 140px)}}
+.card{border-color:var(--kp-edge)!important}
+.drawer,.dr{box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
 </style>
 <script>
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

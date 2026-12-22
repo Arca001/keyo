@@ -1273,6 +1273,16 @@ route();
 html{hanging-punctuation:first allow-end}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ---- 10 Niche Design Hacks ---- */
+/* 2. Permatomi rėmeliai: kraštas visada šiek tiek šviesesnis už foną po juo */
+:root{--kp-edge:rgba(255,255,255,.09)}
+/* 4. Perėjimai OKLCH erdvėje: be pilko „purvo“ viduryje */
+@supports (background:linear-gradient(in oklch,red,blue)){.kp-ok{background-image:linear-gradient(in oklch 90deg,var(--a),var(--b))}}
+/* 6. Užmaskuoti kraštai slenkančiose eilutėse */
+.chips,.days,.wk,.tl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent)}
+/* 7. Ikonos keičiasi su suliejimu */
+@keyframes kpIconIn{from{opacity:0;filter:blur(4px);transform:scale(.7)}to{opacity:1;filter:none;transform:none}}
+.kp-icon-in{animation:kpIconIn .28s cubic-bezier(.2,.8,.2,1) both}
 /* Programėlė */
 .kp-pop{animation:kpPop .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes kpPop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
@@ -1300,6 +1310,20 @@ html:root[data-pal=n] .hero.kp-tilt::after{content:"";position:absolute;inset:0;
 html:root[data-pal=n] body :is(.card,.item,.stat,.prop,.taskc,.money.mb,.wprev,.wsteps li){box-shadow:0 14px 34px rgba(22,12,4,.42),inset 0 1px 0 rgba(255,255,255,.1)!important}
 /* 5. Mygtukai vienoje eilutėje */
 .btn{white-space:nowrap}
+/* 1. Koncentriniai kampai: vidinis mygtukas = kortelės kampas − tarpas */
+
+.sheet .panel .btn{border-radius:16px}
+/* 2. Permatomi rėmeliai ant kortelių */
+html:root[data-pal=n] body :is(.card,.item,.stat,.prop,.hero,.money.mb){border-color:var(--kp-edge)!important}
+/* 5. Vienodo storio ikonos */
+nav.tabs svg [stroke-width],header.top svg [stroke-width]{stroke-width:1.9}
+/* 8. Tamsaus režimo gylis: kuo aukščiau sluoksnis, tuo šviesesnis */
+html:root[data-pal=n] .sheet .panel{box-shadow:0 -1px 0 rgba(255,255,255,.08) inset,0 30px 80px rgba(0,0,0,.55)}
+/* 9. Dinaminis ekrano aukštis (Safari) */
+@supports (height:100dvh){.sheet .panel{max-height:88dvh}.sheet.full .panel{max-height:100dvh}}
+@media(min-width:900px){@supports (height:100dvh){.sheet .panel,.sheet.tall .panel{max-height:88dvh}.sheet.full .panel{min-height:min(760px,88dvh);max-height:92dvh}}}
+/* 1. Koncentriniai kampai: mygtuko kampas = kortelės kampas (28) − tarpas (18) */
+html:root[data-pal=n] .hero .btn{border-radius:10px!important}
 </style>
 <script>
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1343,6 +1367,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#keys,#pall'))return
 /* 3. Mygtuko teksto keitimas: Išmokėti → Siunčiama… */
 document.addEventListener('click',e=>{const b=e.target.closest('#pgo');if(!b||b.disabled||b.dataset.kpGo)return;e.preventDefault();e.stopImmediatePropagation();b.dataset.kpGo=1;b.classList.add('kp-busy');b.innerHTML='<span class="kp-spin" aria-hidden="true"></span><span class="kp-swap">Siunčiama…</span>';document.querySelectorAll('#keys button,#pall').forEach(x=>x.disabled=true);setTimeout(()=>{b.click()},750)},true);
 })();
+/* 7. Ikonų keitimas su suliejimu: aktyvaus meniu punkto ikona */
+(()=>{let last=null;addEventListener('hashchange',()=>{const a=document.querySelector('nav.tabs a[aria-current=page] svg');if(a&&a!==last){last=a;a.classList.remove('kp-icon-in');void a.getBBox;a.classList.add('kp-icon-in')}})})();
 
 </script>
 <!-- /keyo-polish -->
