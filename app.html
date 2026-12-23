@@ -1320,8 +1320,7 @@ nav.tabs svg [stroke-width],header.top svg [stroke-width]{stroke-width:1.9}
 /* 8. Tamsaus režimo gylis: kuo aukščiau sluoksnis, tuo šviesesnis */
 html:root[data-pal=n] .sheet .panel{box-shadow:0 -1px 0 rgba(255,255,255,.08) inset,0 30px 80px rgba(0,0,0,.55)}
 /* 9. Dinaminis ekrano aukštis (Safari) */
-@supports (height:100dvh){.sheet .panel{max-height:88dvh}.sheet.full .panel{max-height:100dvh}}
-@media(min-width:900px){@supports (height:100dvh){.sheet .panel,.sheet.tall .panel{max-height:88dvh}.sheet.full .panel{min-height:min(760px,88dvh);max-height:92dvh}}}
+@media(max-width:699px){@supports (height:100dvh){.sheet .panel{max-height:88dvh}.sheet.full .panel{max-height:100dvh}}}
 /* 1. Koncentriniai kampai: mygtuko kampas = kortelės kampas (28) − tarpas (18) */
 html:root[data-pal=n] .hero .btn{border-radius:10px!important}
 </style>
